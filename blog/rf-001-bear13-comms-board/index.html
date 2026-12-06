@@ -76,7 +76,7 @@
 <div class="keyfigs" role="list" aria-label="Key figures">
 <div role="listitem"><div class="v">31.1 km</div><div class="k">PEAK GNSS ALTITUDE</div></div>
 <div role="listitem"><div class="v">96.9%</div><div class="k">APRS FRAMES RECOVERED</div></div>
-<div role="listitem"><div class="v">48–50 Ω</div><div class="k">CPWG, CHECKED BY HAND</div></div>
+<div role="listitem"><div class="v">40–45 Ω</div><div class="k">RF CPWG, AS ROUTED</div></div>
 <div role="listitem"><div class="v">≈46 km</div><div class="k">SLANT RANGE AT VIDEO LOSS</div></div>
 <div role="listitem"><div class="v">8.9 dB</div><div class="k">PREDICTED CNR THERE</div></div>
 <div role="listitem"><div class="v">11.6 dB</div><div class="k">PRE-FLIGHT FSPL ERROR</div></div>
@@ -135,7 +135,7 @@
 <h2 id="s3"><span class="no">3</span>Communications board</h2>
 
 <h3><span class="no">3.1</span>Overview</h3>
-<p>The board is 75 × 55 mm, four layers, 107 footprints and 426 vias, built around an ESP32-WROOM-32E. It carries an SA818-family (DRA818V-compatible) VHF FM transceiver, a u-blox M10 GNSS receiver, an MS5611-01BA barometer rated to about 25 km, a BMM350 magnetometer with an IMU, a MAX31855 type-K thermocouple interface, a DC-bias circuit for decoding received audio, and a TCAN1044 CAN transceiver reserved for future stack expansion <span class="cite">[<a href="#ref-1">1</a>]</span>. Two schematic sheets are in <a href="#appA">Appendix A</a>. <a href="#fig-2">FIG. 2</a> is REV1, the revision that flew.</p>
+<p>The board is 75 × 55 mm, four layers, 107 footprints and 426 vias, built around an ESP32-WROOM-32E. It carries an SA818-family (DRA818V-compatible) VHF FM transceiver, a u-blox M10 GNSS receiver, an MS5611-01BA barometer rated to about 25 km, a BMM350 magnetometer (REV2 adds a BMI088 IMU), a MAX31855 type-K thermocouple interface, a DC-bias circuit for decoding received audio, and a TCAN1044 CAN transceiver reserved for future stack expansion <span class="cite">[<a href="#ref-1">1</a>]</span>. Two schematic sheets are in <a href="#appA">Appendix A</a>. <a href="#fig-2">FIG. 2</a> is REV1, the revision that flew.</p>
 
 <figure class="fig" id="fig-2">
 <div class="narrow" style="max-width: 820px"><figure class="sub" style="margin: 0"><a href="comms-rev1-iso.jpg"><img src="comms-rev1-iso.jpg" alt="3D render of the REV1 comms board from above at an angle: ESP32 module with its antenna over the board edge, SA818 VHF module under its shield can, MMCX and U.FL connectors, JST connectors along one edge" width="1384" height="896" loading="lazy"></a><figcaption><b>(a)</b> Isometric.</figcaption></figure></div>
@@ -160,6 +160,7 @@
 <p>where \(K(\cdot)\) is the complete elliptic integral of the first kind and \(k'=\sqrt{1-k^2}\). For \(\varepsilon_r = 4.2\text{–}4.6\) the trace gives \(Z_0 = 48.3\text{–}50.3\,\Omega\) (<a href="#fig-3">FIG. 3b</a>), inside the ±10% fabrication tolerance of the solver result. The ground stitching vias were spaced at λ/8 of the VTx frequency.<sup class="sn-ref"><a href="#sn-4" id="snr-4">4</a></sup></p>
 <aside class="sn" id="sn-4"><span class="n">4</span>That λ should be the guided one. With ε<sub>eff</sub> = 3.36 the guided wavelength at 1280 MHz is 128 mm, so λ/8 is a pitch of 16 mm or less, not the 29 mm the free-space value gives. At GNSS L1 it's 13 mm.</aside>
 </div>
+<p>The routed board doesn't use that width, though. On REV1 the two GNSS feeds and the filter-to-MMCX line are 0.4 mm wide, and the SA818-to-filter line is 0.5 mm, all against the same 0.5 mm pour clearance. REV2 is the same. By (1) those come out at about 45 Ω and 40 Ω, not 50 Ω. The runs are short enough that it hardly matters (<a href="#fig-4">FIG. 4</a>). Cascading each one as a line section into 50 Ω gives a return loss of 27 dB or better at L1 and under 0.01 dB of mismatch loss, and at 144 MHz the lines are electrically negligible. The next revision should still use the 0.342 mm trace.</p>
 
 <figure class="fig" id="fig-3">
 <div class="fig-grid" style="--min: 260px; --h: 260px; grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr)">
@@ -199,10 +200,10 @@
 
 <h3><span class="no">3.4</span>Fabrication</h3>
 <div class="note-row">
-<p>JLCPCB assembled the board, and X-ray inspection confirmed the solder joints on the GNSS module.<sup class="sn-ref"><a href="#sn-6" id="snr-6">6</a></sup> One schematic error made it to hardware: I routed an input-only ESP32 pin to an output function, so it needed a bodge wire. The schematic now records the as-built assignment (VTx enable on GPIO5, cutter on GPIO4).</p>
+<p>JLCPCB assembled the board, and X-ray inspection confirmed the solder joints on the GNSS module.<sup class="sn-ref"><a href="#sn-6" id="snr-6">6</a></sup> One schematic error made it to hardware: I put the cutter and VTx enables on IO34 and IO35, which are input-only on the ESP32. Both were bodged across to GPIO4 and GPIO5, which REV1 had routed to the CAN transceiver, and the flight firmware drives the VTx enable on GPIO4 and the cutter on GPIO5.</p>
 <aside class="sn" id="sn-6"><span class="n">6</span>X-ray is free at JLC on boards with BGA parts. The images also show the inside of the barometer and the GNSS module, including the wire bonds on the pressure-sensor die.</aside>
 </div>
-<p>REV2 followed in July 2026, after the flight (<a href="#fig-6">FIG. 6</a>). It adds a BMI088 IMU, whose interrupts take IO34 and IO35.</p>
+<p>REV2 followed in July 2026, after the flight (<a href="#fig-6">FIG. 6</a>). It adds a BMI088 IMU, whose interrupts take IO34 and IO35 as inputs, and the cutter and VTx enables are no longer on this board.</p>
 
 <figure class="fig" id="fig-6">
 <div class="narrow" style="max-width: 760px"><a href="comms-rev2-top.jpg"><img src="comms-rev2-top.jpg" alt="Top view render of the REV2 comms board, labelled COMMS BOARD REV2.0, with the same outline and module placement as REV1" width="1200" height="859" loading="lazy"></a></div>
@@ -369,7 +370,7 @@
 <tr><td class="id">A5</td><td>Video link budget</td><td>FSPL underestimated by 11.6 dB; the 20 MHz signal treated as narrowband.</td><td>Use the budget in <a href="#s7">§7</a>; add receive gain.</td></tr>
 <tr><td class="id">A6</td><td>Seeded position in data</td><td>First fix is the AssistNow seed, used as the spreadsheet origin.</td><td>Discard fixes without a 3D solution; log fix type in telemetry.</td></tr>
 <tr><td class="id">A4</td><td>Barometric quantisation</td><td>Integer hectopascals: a 570 m step at 30 km (<a href="#fig-14">FIG. 14c</a>). MS5611 out of spec below 10 hPa <span class="cite">[<a href="#ref-7">7</a>]</span>.</td><td>Send 0.1 Pa units or raw counts.</td></tr>
-<tr><td class="id">A7</td><td>Board errata</td><td>Input-only pin routed to an output (bodged).</td><td>Fixed in the schematic; next board revision.</td></tr>
+<tr><td class="id">A7</td><td>Board errata</td><td>Cutter and VTx enables routed to input-only IO34/IO35; bodged to GPIO5 and GPIO4.</td><td>REV2: IO34/IO35 now IMU interrupts; enables removed from this board.</td></tr>
 <tr><td class="id">A8</td><td>Fast landing</td><td>15.8 m/s below 5 km, against 7.4 m/s on BEAR-14.</td><td>Refer to the recovery team.</td></tr>
 </tbody>
 </table></div>
@@ -377,7 +378,7 @@
 
 <!-- ============================================================ 9 -->
 <h2 id="s9"><span class="no">9</span>Conclusions</h2>
-<p>The comms board delivered 96.9% frame recovery to 31.1 km with independently checked 50 Ω RF routing, and its GNSS kept lock beside a 1.5 W, 1.28 GHz transmitter. The video link worked as built: live analogue video from a weather balloon, a first for Southeast Asia, until the slant range outran a link budget that had been 11.6 dB optimistic. With the budget corrected, the loss point is predicted to within a kilometre. Next time, size the link with (2)–(3), and buy margin with receive gain or a narrowband digital downlink (DVB-S2 on an SDR) rather than transmit power.</p>
+<p>The comms board delivered 96.9% frame recovery to 31.1 km. Its RF routing was designed for 50 Ω and built nearer 40–45 Ω, which on feeds this short costs under 0.01 dB, and its GNSS kept lock beside a 1.5 W, 1.28 GHz transmitter. The video link worked as built: live analogue video from a weather balloon, a first for Southeast Asia, until the slant range outran a link budget that had been 11.6 dB optimistic. With the budget corrected, the loss point is predicted to within a kilometre. Next time, size the link with (2)–(3), and buy margin with receive gain or a narrowband digital downlink (DVB-S2 on an SDR) rather than transmit power.</p>
 <p>The <a href="https://drive.google.com/drive/folders/1_X3jxc-5LpaSDKGHUICmf7610ZXz4bj3?usp=drive_link">flight video highlights</a> (14 km halo, 20 km, 25 km, descent) are in a public Drive folder.</p>
 
 <h3><span class="no">—</span>Acknowledgements</h3>
@@ -419,8 +420,8 @@
 <figcaption><span class="lbl">FIG. 18</span> — SA818 VHF transceiver, output filter and receive-audio bias network.</figcaption>
 </figure>
 <figure class="fig" id="fig-19">
-<div class="frame"><a href="sch-comms-gnss.svg"><img src="sch-comms-gnss.svg" alt="Schematic sheet: GNSS with band-pass filter and 50 ohm feed, barometer, thermocouple interface and MARG sensors" loading="lazy"></a></div>
-<figcaption><span class="lbl">FIG. 19</span> — GNSS with band-pass filter and 50 Ω feed, MS5611 barometer, thermocouple interface and MARG sensors.</figcaption>
+<div class="frame"><a href="sch-comms-gnss.svg"><img src="sch-comms-gnss.svg" alt="Schematic sheet: GNSS with band-pass filter and 50 ohm feed, barometer, thermocouple interface and the BMM350 magnetometer" loading="lazy"></a></div>
+<figcaption><span class="lbl">FIG. 19</span> — GNSS with band-pass filter and 50 Ω feed, MS5611 barometer, thermocouple interface and BMM350 magnetometer (REV1).</figcaption>
 </figure>
 
 <h2 id="rev"><span class="no">Δ</span>Revisions</h2>
@@ -429,7 +430,7 @@
 <thead><tr><th style="width: 60px">Rev</th><th style="width: 130px">Date</th><th>Change</th></tr></thead>
 <tbody>
 <tr><td class="id">A</td><td class="m">2026-10-26</td><td>First issue, from the Strato TV deck and the October 2026 UREx report.</td></tr>
-<tr><td class="id">B</td><td class="m">2026-12-06</td><td>Added board renders (FIG. 2, 6), a top-copper render with close-ups of both RF feeds (FIG. 4), vendor references for the filter, supply choke and LDO (FIG. 5) and the barometric quantisation panel (FIG. 14c). Later figures renumbered.</td></tr>
+<tr><td class="id">B</td><td class="m">2026-12-06</td><td>Added board renders (FIG. 2, 6), a top-copper render with close-ups of both RF feeds (FIG. 4), vendor references for the filter, supply choke and LDO (FIG. 5) and the barometric quantisation panel (FIG. 14c). Later figures renumbered. Corrected against the KiCad files and the pre-flight firmware: routed CPWG width and impedance, the IMU (REV2 only), and both input-only enable pins with their GPIO4/GPIO5 assignment, which was swapped.</td></tr>
 </tbody>
 </table></div>
 </div>
