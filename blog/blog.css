@@ -1,4 +1,5 @@
 /* Engineering Notes — drawing-sheet layout with margin sidenotes.
+   The retro window chrome at the end of this file matches /retro.css.
    Matches the homepage: black rules, white paper, one red accent. */
 :root {
   --ink: #111111;
@@ -171,3 +172,50 @@ sup.sn-ref a { color: var(--accent); text-decoration: none; }
 .provenance .lbl { font-family: var(--mono); font-size: 11px; letter-spacing: 0.08em; color: var(--accent); font-weight: 600; padding-top: 3px; }
 .provenance p { margin: 0; }
 @media (max-width: 560px) { .provenance { grid-template-columns: minmax(0, 1fr); } }
+
+/* ---- retro window chrome (matches /retro.css; post content keeps the drawing-sheet style) ---- */
+body {
+  padding: 24px 12px 40px;
+  background-color: #000018;
+  background-image:
+    radial-gradient(1px 1px at 20px 30px, #fff, transparent),
+    radial-gradient(1px 1px at 90px 140px, #ccccff, transparent),
+    radial-gradient(1.5px 1.5px at 150px 60px, #fff, transparent),
+    radial-gradient(1px 1px at 60px 180px, #ffffcc, transparent),
+    radial-gradient(1px 1px at 180px 110px, #fff, transparent);
+  background-size: 200px 200px;
+}
+.site-head, main.wrap, .site-foot { max-width: 1000px; margin-left: auto; margin-right: auto; }
+.site-head {
+  background: #c0c0c0; padding: 3px 3px 0;
+  border: 2px solid; border-color: #fff #000 transparent #fff; border-bottom: 0;
+}
+.site-head .wrap { display: block; padding: 0; font-family: Verdana, Tahoma, sans-serif; }
+.site-head .brand {
+  display: block; padding: 4px 8px;
+  background: linear-gradient(90deg, #000080, #1084d0);
+  color: #fff; font: bold 14px/1.4 Arial, Helvetica, sans-serif; letter-spacing: 0;
+}
+.site-head .brand:hover { color: #ffff00; }
+.site-head nav { gap: 4px; padding: 6px 2px; }
+.site-head nav a {
+  display: inline-flex; align-items: center; min-height: 34px; padding: 0 14px;
+  background: #c0c0c0; color: #000; text-decoration: none; font-size: 13px;
+  border: 2px solid; border-color: #fff #000 #000 #fff; box-shadow: inset -1px -1px 0 #808080;
+}
+.site-head nav a:hover { background: #d4d0c8; color: #000; }
+.site-head nav a[aria-current="page"] { border-color: #000 #fff #fff #000; box-shadow: inset 1px 1px 0 #808080; font-weight: bold; }
+main.wrap {
+  background: var(--paper);
+  border: 2px solid; border-color: #808080 #fff #fff #808080;
+  box-shadow: 0 0 0 3px #c0c0c0, 2px 2px 0 3px #000;
+  padding-bottom: 32px;
+}
+.site-foot {
+  margin-top: 3px; background: #c0c0c0; color: #000;
+  border: 2px solid; border-color: #c0c0c0 #000 #000 #fff; border-top: 0;
+}
+.site-foot .wrap { color: #000; font-family: Verdana, Tahoma, sans-serif; padding: 6px 8px; }
+.site-foot a { color: #0000ee; }
+@media (max-width: 600px) { body { padding: 0; } }
+@media print { body { background: #fff; padding: 0; } main.wrap { border: 0; box-shadow: none; } }
