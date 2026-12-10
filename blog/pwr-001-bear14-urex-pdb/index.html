@@ -14,7 +14,17 @@
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css">
 <link rel="stylesheet" href="../blog.css">
 <script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
-<script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/contrib/auto-render.min.js" onload="renderMathInElement(document.body,{delimiters:[{left:'\\[',right:'\\]',display:true},{left:'\\(',right:'\\)',display:false}],throwOnError:false})"></script>
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/contrib/auto-render.min.js"></script>
+<script>
+/* Render \( \) and \[ \] math once KaTeX has loaded. Kept as an inline script, not an onload attribute,
+   so it also runs under content security policies that block inline event handlers. */
+document.addEventListener("DOMContentLoaded", function () {
+  if (window.renderMathInElement) renderMathInElement(document.body, {
+    delimiters: [{left: "\\[", right: "\\]", display: true}, {left: "\\(", right: "\\)", display: false}],
+    throwOnError: false
+  });
+});
+</script>
 </head>
 <body>
 
@@ -199,7 +209,7 @@
 
 <h3><span class="no">4.4</span>Battery pack and heater</h3>
 <div class="note-row">
-<p>The flight pack is wrapped in polyimide tape with a DS18B20 one-wire sensor and a 60 °C self-limiting PTC heater bonded to the cells (<a href="#fig-6">FIG. 6</a>). The controller is bang-bang with hysteresis: heater on at \(T_\mathrm{bat} \le 15\,^\circ\mathrm{C}\), off at \(T_\mathrm{bat} \ge 20\,^\circ\mathrm{C}\), and forced off if the sensor returns the DS18B20 disconnected value (−127 °C), so a sensor fault can't latch the heater on.<sup class="sn-ref"><a href="#sn-2" id="snr-2">2</a></sup></p>
+<p>The flight pack is wrapped in polyimide tape with a DS18B20 one-wire sensor and a 60 °C self-limiting PTC heater bonded to the cells (<a href="#fig-6">FIG. 6</a>). The controller is bang-bang with hysteresis: heater on at \(T_\mathrm{bat} \le 15\,{}^\circ\mathrm{C}\), off at \(T_\mathrm{bat} \ge 20\,{}^\circ\mathrm{C}\), and forced off if the sensor returns the DS18B20 disconnected value (−127 °C), so a sensor fault can't latch the heater on.<sup class="sn-ref"><a href="#sn-2" id="snr-2">2</a></sup></p>
 <aside class="sn" id="sn-2"><span class="n">2</span>The dedicated battery one-wire bus read unreliably during integration, so for BEAR-14 the sensor moved to the second (external) one-wire port.</aside>
 </div>
 
