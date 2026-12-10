@@ -1,61 +1,76 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Engineering Notes · Sai Wai Phyo</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Engineering Notes · Budget Skunkworks</title>
 <meta name="description" content="Build logs, test reports and deep dives on propulsion, RF, power electronics and marine systems.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&amp;family=IBM+Plex+Mono:wght@400;500;600&amp;display=swap">
-<link rel="stylesheet" href="blog.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jost:ital,wght@0,400;0,500;0,700;0,800;1,400&family=Oswald:wght@600;700&display=swap">
+<link rel="stylesheet" href="../retro.css">
 </head>
-<body>
+<body class="c-b">
 
-<header class="site-head">
-<div class="wrap">
-<a class="brand" href="./">SAI WAI PHYO / ENGINEERING NOTES</a>
-<nav aria-label="Site">
-<a href="/">Home</a>
-<a href="./">Register</a>
-</nav>
-</div>
+<div class="page">
+
+<header class="head">
+  <h1>Budget Skunkworks</h1>
+  <p class="sub">Engineering notes: build logs, test reports and deep dives on propulsion, RF, power electronics and marine systems</p>
 </header>
 
-<main class="wrap" style="padding-top: 40px">
-<h1 style="margin: 0; font-size: 40px; line-height: 1.15; font-weight: 600">Engineering Notes</h1>
-<p style="margin: 8px 0 0; color: var(--body2); font-style: italic">Build logs, test reports and deep dives on propulsion, RF, power electronics and marine systems.</p>
+<nav class="tabs" aria-label="Site">
+  <a href="../">Home</a>
+  <a href="../projects/">Projects</a>
+  <a href="./" aria-current="page">Blog</a>
+  <a href="../resume/">Resume</a>
+</nav>
 
-<div class="register">
-<table>
-<caption>DRAWING REGISTER · 2 DOCUMENTS</caption>
-<thead><tr><th style="width: 92px">DOC NO</th><th style="width: 108px">DATE</th><th>TITLE</th><th style="width: 112px">TYPE</th><th style="width: 100px">STATUS</th></tr></thead>
-<tbody>
-<tr>
-<td style="font-weight: 600">PWR-001</td>
-<td style="color: #4a4a4a">2026-10-26</td>
-<td class="title"><a href="pwr-001-bear14-urex-pdb/">BEAR-14: the UREx power distribution board</a><div class="meta">Power Electronics · BEAR flights 2/2 · #buck-boost #ina232 #battery-heater</div></td>
-<td>Build log</td>
-<td><span class="badge solid">FLOWN</span></td>
-</tr>
-<tr>
-<td style="font-weight: 600">RF-001</td>
-<td style="color: #4a4a4a">2026-10-26</td>
-<td class="title"><a href="rf-001-bear13-comms-board/">BEAR-13: comms board and a 1.28 GHz live video downlink</a><div class="meta">RF &amp; Avionics · BEAR flights 1/2 · #aprs #fpv-video #link-budget</div></td>
-<td>Test report</td>
-<td><span class="badge solid">FLOWN</span></td>
-</tr>
-</tbody>
-</table>
-</div>
+<div class="ticker" aria-hidden="true"><span>*** NEW: BEAR-14 power distribution board build log *** 73 de 9V1WP ***</span></div>
+
+<main class="card">
+  <h2 class="tab">Blog</h2>
+  <div class="panel">
+    <p class="lede"><b>The drawing register.</b> Every write-up gets a document number, a revision and a status.</p>
+    <div class="sheet">
+
+    <h2>Drawing register: 2 documents</h2>
+    <table class="grid stack">
+      <thead><tr><th>Doc no</th><th>Date</th><th>Title</th><th>Type</th><th>Status</th></tr></thead>
+      <tbody>
+        <tr>
+          <td class="n"><b>PWR-001</b></td>
+          <td class="n">2026-10-26</td>
+          <td><a href="pwr-001-bear14-urex-pdb/"><b>BEAR-14: the UREx power distribution board</b></a><span class="new">NEW!</span><br><span class="muted" style="font-size:14px">Power Electronics · BEAR flights 2/2 · #buck-boost #ina232 #battery-heater</span></td>
+          <td>Build log</td>
+          <td><span class="badge">FLOWN</span></td>
+        </tr>
+        <tr>
+          <td class="n"><b>RF-001</b></td>
+          <td class="n">2026-10-26</td>
+          <td><a href="rf-001-bear13-comms-board/"><b>BEAR-13: comms board and a 1.28 GHz live video downlink</b></a><br><span class="muted" style="font-size:14px">RF &amp; Avionics · BEAR flights 1/2 · #aprs #fpv-video #link-budget</span></td>
+          <td>Test report</td>
+          <td><span class="badge">FLOWN</span></td>
+        </tr>
+      </tbody>
+    </table>
+    </div>
+  </div>
 </main>
 
-<footer class="site-foot">
-<div class="wrap">
-<span>© 2026 Sai Wai Phyo · 9V1WP</span>
-<span><a href="/">Home</a> · <a href="https://github.com/RandomAerospace/saiwaiphyo.github.io">Source</a></span>
+<hr class="rainbow">
+<div class="construct"><span>This site is always under construction. Pardon the dust!</span></div>
+<div class="badges" aria-hidden="true">
+  <span class="b88 b1">HAND CODED<br>HTML+CSS</span>
+  <span class="b88 b2">NO JAVA<br>SCRIPT!</span>
+  <span class="b88 b3">9V1WP<br>QRV</span>
+  <span class="b88 b4">BEST AT<br>800 x 600</span>
 </div>
-</footer>
+<p class="foot">
+  [ <a href="../">Home</a> | <a href="../projects/">Projects</a> | <a href="./">Blog</a> | <a href="../resume/">Resume</a> ]<br>
+  Last updated December 10, 2026 &middot; &copy; 2026 Budget Skunkworks &middot; <a href="https://github.com/RandomAerospace/saiwaiphyo.github.io">view source</a>
+</p>
 
+</div>
 </body>
 </html>
