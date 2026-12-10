@@ -3,7 +3,7 @@
    IDEA    a mid-90s catalogue page: white caps tabs over a cornflower panel, holding a white sheet
    PICTURE the drawing-sheet title block becomes a beveled spec card; sections are Jost caps tabs
    COLOUR  starfield #000018, cornflower #6b8fc4 panel, navy #000080 labels, red #cc0000 notes, yellow highlights
-   TYPE    Oswald only for the site name; Jost for every heading, tab and label; Arial body; Courier New for data */
+   TYPE    Jost for the site name and every heading, tab and label; Arial body; Courier New for data */
 :root {
   --space: #000018;
   --c: #6b8fc4;             /* Blog panel colour */
@@ -62,8 +62,8 @@ b, strong { font-weight: 700; }
 .site-head .wrap { text-align: center; padding-top: 6px; }
 .site-head .brand {
   display: block; text-decoration: none; color: var(--yellow);
-  font: 700 clamp(30px, 6vw, 50px)/1.02 var(--head);
-  letter-spacing: .02em; text-transform: uppercase;
+  font: 800 clamp(36px, 7vw, 58px)/1.02 var(--tab);
+  letter-spacing: .06em; text-transform: uppercase;
   text-shadow: 3px 3px 0 #c00000, 5px 5px 0 #000;
 }
 .site-head .brand:visited { color: var(--yellow); }
