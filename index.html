@@ -16,7 +16,7 @@
   IDEA    a 1996 computer-catalogue homepage floating over a starfield
   PICTURE pixel-art rocket and resume page, drawn as crisp SVG "GIFs"
   COLOUR  deep space #000018, Win silver #c0c0c0, title-bar navy #000080, yellow #ffff00 accent
-  TYPE    Dell-1996 headers: Oswald condensed for the title, Jost (Futura-like) caps tabs; Arial body
+  TYPE    Oswald only for the site name; Jost for tabs, headings and labels; Arial body; Courier for the ticker
   LAYOUT  centred 760px column: header, marquee, two catalogue bars (tab over a coloured panel), links, badges
 */
 :root{
@@ -80,7 +80,7 @@ h1{
 .panel{
   position:relative;margin-top:-6px;padding:22px 150px 18px 20px;background:var(--c);color:#000;
   box-shadow:10px 10px 0 rgba(140,140,160,.55);display:flex;flex-direction:column;gap:12px;
-  font:500 17px/1.4 Jost,Futura,"Century Gothic",sans-serif
+  font:16px/1.5 Arial,Helvetica,sans-serif
 }
 .panel p{margin:0}
 .panel .lede b{font-weight:700}
@@ -93,7 +93,7 @@ h1{
 .news li+li{margin-top:6px}
 .news{font-family:Arial,Helvetica,sans-serif}
 .news a{color:var(--link)} .news a:visited{color:var(--visited)}
-.new{display:inline-block;background:#f00;color:#ff0;font:bold 11px/1 Arial,sans-serif;padding:2px 4px;margin-right:4px;vertical-align:1px}
+.new{display:inline-block;background:#f00;color:#ff0;font:700 11px/1 Jost,Futura,sans-serif;padding:2px 4px;margin-right:4px;vertical-align:1px}
 .small{font-size:15px}
 .panel .small a{color:#000080}
 
