@@ -4,17 +4,20 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Sai Wai Phyo's Home Page</title>
-<meta name="claude:search" content="A 1990s-style personal home page for an engineering student and amateur radio operator, callsign 9V1WP. A starfield background, a scrolling marquee and two beveled desktop-style windows lead to Projects and the Resume. Like a hand-coded GeoCities homepage, in plain HTML and CSS.">
+<meta name="claude:search" content="A 1990s-style personal home page for an engineering student and amateur radio operator, callsign 9V1WP. A starfield background, a scrolling marquee and two catalogue-style bars, white caps tabs over coloured drop-shadowed panels in the manner of a mid-90s computer maker homepage, lead to Projects and the Resume. Like a hand-coded GeoCities homepage, in plain HTML and CSS.">
 <meta name="description" content="Sai Wai Phyo (9V1WP): rockets, radios and balloons. Projects, build logs and resume.">
 <link rel="canonical" href="https://9v1wp.com/">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jost:ital,wght@0,400;0,500;0,700;0,800;1,400&family=Oswald:wght@600;700&display=swap">
 <style>
 /*
   VOICE   a hand-coded 1997 homepage: proud, a little goofy, fully working
-  IDEA    a desktop of beveled windows floating over a starfield, signed off with a callsign
+  IDEA    a 1996 computer-catalogue homepage floating over a starfield
   PICTURE pixel-art rocket and resume page, drawn as crisp SVG "GIFs"
   COLOUR  deep space #000018, Win silver #c0c0c0, title-bar navy #000080, yellow #ffff00 accent
-  TYPE    Times New Roman headings, Arial body, Courier for the terminal bits
-  LAYOUT  centred 760px column: header, marquee, two windows side by side, links, footer badges
+  TYPE    Dell-1996 headers: Oswald condensed for the title, Jost (Futura-like) caps tabs; Arial body
+  LAYOUT  centred 760px column: header, marquee, two catalogue bars (tab over a coloured panel), links, badges
 */
 :root{
   --space:#000018; --silver:#c0c0c0; --hi:#ffffff; --lo:#808080; --dk:#000000;
@@ -40,16 +43,16 @@ body{
 a{color:#66ccff}
 a:visited{color:#cc99ff}
 a:hover{color:var(--yellow)}
-a:focus-visible,.btn:focus-visible{outline:2px dotted var(--yellow);outline-offset:3px}
+a:focus-visible{outline:2px dotted var(--yellow);outline-offset:3px}
 
 /* header */
 .head{display:flex;align-items:center;justify-content:center;gap:18px;text-align:center;margin:6px 0 10px}
 .head svg{width:84px;height:auto;flex:none;image-rendering:pixelated}
 h1{
-  margin:0;font:bold clamp(34px,7vw,54px)/1.05 "Times New Roman",Times,serif;color:var(--yellow);
-  text-shadow:3px 3px 0 #c00000,5px 5px 0 #000;letter-spacing:1px;text-wrap:balance
+  margin:0;font:700 clamp(34px,7vw,56px)/1.02 Oswald,"Arial Narrow",Impact,sans-serif;color:var(--yellow);
+  text-transform:uppercase;letter-spacing:.02em;text-shadow:3px 3px 0 #c00000,5px 5px 0 #000;text-wrap:balance
 }
-.sub{margin:6px 0 0;font:italic 17px/1.3 "Times New Roman",Times,serif;color:#ccccff}
+.sub{margin:6px 0 0;font:italic 18px/1.3 Jost,Futura,"Century Gothic",sans-serif;color:#ccccff}
 
 /* marquee strip */
 .ticker{
@@ -60,49 +63,43 @@ h1{
 .rainbow{height:6px;border:0;margin:16px 0;
   background:linear-gradient(90deg,#f00,#f80,#ff0,#0f0,#0cf,#00f,#90f,#f00)}
 
-/* beveled desktop windows */
-.wins{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
-.win{
-  background:var(--silver);color:#000;
-  border:2px solid;border-color:var(--hi) var(--dk) var(--dk) var(--hi);
-  box-shadow:inset -1px -1px 0 var(--lo),inset 1px 1px 0 #dfdfdf,6px 6px 0 rgba(0,0,0,.6);
-  display:flex;flex-direction:column
+/* catalogue bars, after dell.com 1996: white caps tab over a coloured, drop-shadowed panel */
+.cards{display:grid;gap:30px;padding-right:10px}
+.card{position:relative}
+.tab{
+  position:relative;z-index:2;display:inline-block;margin:0 0 0 0;max-width:calc(100% - 120px);
+  background:#fff;border:2px solid #000;box-shadow:4px 4px 0 #000
 }
-.bar{
-  display:flex;align-items:center;justify-content:space-between;gap:8px;
-  background:linear-gradient(90deg,var(--navy),var(--bar2));color:#fff;
-  font:bold 14px/1 Arial,Helvetica,sans-serif;padding:4px 4px 4px 6px
+.tab a{
+  display:block;padding:11px 18px 10px;color:#000 !important;text-decoration:none;
+  font:800 22px/1 Jost,Futura,"Century Gothic",sans-serif;letter-spacing:.14em;text-transform:uppercase
 }
-.bar i{display:flex;gap:2px;font-style:normal}
-.bar i b{
-  width:18px;height:16px;display:grid;place-items:center;background:var(--silver);color:#000;
-  font:bold 11px/1 Arial,sans-serif;border:1px solid;border-color:var(--hi) var(--dk) var(--dk) var(--hi)
+.tab a::after{content:" \25B8";color:var(--c)}
+.tab a:hover{background:var(--yellow)}
+.tab a:focus-visible{outline:3px dotted var(--yellow);outline-offset:4px}
+.panel{
+  position:relative;margin-top:-6px;padding:22px 150px 18px 20px;background:var(--c);color:#000;
+  box-shadow:10px 10px 0 rgba(140,140,160,.55);display:flex;flex-direction:column;gap:12px;
+  font:500 17px/1.4 Jost,Futura,"Century Gothic",sans-serif
 }
-.body{padding:14px 14px 16px;display:flex;flex-direction:column;gap:12px;flex:1}
-.pic{display:grid;place-items:center;background:#008080;
-  border:2px solid;border-color:var(--lo) var(--hi) var(--hi) var(--lo);padding:14px 0}
-.pic svg{width:112px;height:112px;image-rendering:pixelated}
-.body p{margin:0;font-size:15px}
-.btn{
-  display:block;text-align:center;text-decoration:none;color:#000 !important;
-  font:bold 22px/1 "Times New Roman",Times,serif;letter-spacing:2px;
-  background:var(--silver);padding:12px 8px;min-height:48px;
-  border:3px solid;border-color:var(--hi) var(--dk) var(--dk) var(--hi);
-  box-shadow:inset -2px -2px 0 var(--lo),inset 2px 2px 0 #dfdfdf
-}
-.btn:hover{background:#d4d0c8}
-.btn:active{border-color:var(--dk) var(--hi) var(--hi) var(--dk);box-shadow:inset 2px 2px 0 var(--lo);padding:13px 7px 11px 9px}
-.btn u{text-decoration:underline}
+.panel p{margin:0}
+.panel .lede b{font-weight:700}
+.art{position:absolute;right:-6px;top:-46px;width:140px;height:140px;filter:drop-shadow(6px 6px 0 rgba(0,0,0,.55))}
+.art svg{width:100%;height:100%;image-rendering:pixelated}
+.c-p{--c:#a3a33a}
+.c-r{--c:#cd6b6b}
 .news{margin:0;padding:10px 10px 10px 28px;background:#fff;font-size:14px;
   border:2px solid;border-color:var(--lo) var(--hi) var(--hi) var(--lo)}
 .news li+li{margin-top:6px}
+.news{font-family:Arial,Helvetica,sans-serif}
 .news a{color:var(--link)} .news a:visited{color:var(--visited)}
 .new{display:inline-block;background:#f00;color:#ff0;font:bold 11px/1 Arial,sans-serif;padding:2px 4px;margin-right:4px;vertical-align:1px}
-.small{font-size:13px;color:#333}
+.small{font-size:15px}
+.panel .small a{color:#000080}
 
 /* links box */
 .box{border:2px ridge var(--silver);padding:12px 14px;margin-top:22px;background:rgba(0,0,40,.75)}
-.box h2{margin:0 0 8px;font:bold 22px/1.1 "Times New Roman",Times,serif;color:var(--yellow)}
+.box h2{margin:0 0 10px;font:800 20px/1 Jost,Futura,"Century Gothic",sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--yellow)}
 .box ul{margin:0;padding-left:22px;columns:2 220px;column-gap:24px}
 .box li{margin:3px 0;break-inside:avoid}
 
@@ -128,7 +125,10 @@ h1{
 
 @media (max-width:600px){
   .head{flex-direction:column;gap:8px}
-  .wins{grid-template-columns:minmax(0,1fr)}
+  .panel{padding:94px 16px 16px}
+  .art{width:104px;height:104px;top:-20px;right:-4px}
+  .tab{max-width:calc(100% - 96px)}
+  .tab a{font-size:19px;letter-spacing:.1em;padding:12px 12px 11px}
   .box ul{columns:1}
 }
 </style>
@@ -163,14 +163,12 @@ h1{
   <marquee scrollamount="5">*** Welcome to my corner of the World Wide Web! *** NEW: two flight logs from the stratosphere in the Blog *** Click PROJECTS to see what I build, or RESUME for the paperwork *** 73 de 9V1WP ***</marquee>
 </div>
 
-<main class="wins">
+<main class="cards">
 
-  <section class="win" aria-labelledby="w-proj">
-    <div class="bar"><span id="w-proj">C:\PROJECTS</span><i aria-hidden="true"><b>_</b><b>&#9633;</b><b>x</b></i></div>
-    <div class="body">
-      <div class="pic">
-        <!-- pixel balloon carrying a payload -->
-        <svg viewBox="0 0 16 16" shape-rendering="crispEdges" aria-hidden="true">
+  <section class="card c-p" aria-labelledby="t-proj">
+    <h2 class="tab" id="t-proj"><a href="projects/">Projects</a></h2>
+    <div class="panel">
+      <div class="art"><svg viewBox="0 0 16 16" shape-rendering="crispEdges" aria-hidden="true">
           <rect x="5" y="1" width="6" height="1" fill="#fff"/>
           <rect x="4" y="2" width="8" height="1" fill="#fff"/>
           <rect x="3" y="3" width="10" height="4" fill="#fff"/>
@@ -183,24 +181,20 @@ h1{
           <rect x="8" y="12" width="2" height="3" fill="#c90"/>
           <rect x="10" y="11" width="1" height="1" fill="#f00"/>
           <rect x="11" y="10" width="1" height="1" fill="#f00"/>
-        </svg>
-      </div>
-      <a class="btn" href="projects/"><u>P</u>ROJECTS</a>
-      <p>Liquid rocket engines, high-altitude balloon avionics, RF boards and FPGA signal processing. Each project leads on to its full write-up in the Blog.</p>
+        </svg></div>
+      <p class="lede"><b>Liquid rocket engines, balloon avionics</b> and RF boards, from first sketch to flight. Each project leads on to its full write-up in the Blog.</p>
       <ul class="news">
         <li><span class="new blink">NEW!</span><a href="blog/pwr-001-bear14-urex-pdb/">BEAR-14: the UREx power distribution board</a></li>
         <li><span class="new blink">NEW!</span><a href="blog/rf-001-bear13-comms-board/">BEAR-13: comms board and a 1.28 GHz live video downlink</a></li>
       </ul>
-      <p class="small">Or go straight to <a href="blog/" style="color:var(--link)">the Blog</a>.</p>
+      <p class="small">Or go straight to <a href="blog/">the Blog</a>.</p>
     </div>
   </section>
 
-  <section class="win" aria-labelledby="w-res">
-    <div class="bar"><span id="w-res">RESUME.TXT</span><i aria-hidden="true"><b>_</b><b>&#9633;</b><b>x</b></i></div>
-    <div class="body">
-      <div class="pic">
-        <!-- pixel document -->
-        <svg viewBox="0 0 16 16" shape-rendering="crispEdges" aria-hidden="true">
+  <section class="card c-r" aria-labelledby="t-res">
+    <h2 class="tab" id="t-res"><a href="resume/">Resume</a></h2>
+    <div class="panel">
+      <div class="art"><svg viewBox="0 0 16 16" shape-rendering="crispEdges" aria-hidden="true">
           <rect x="3" y="1" width="8" height="14" fill="#fff"/>
           <rect x="11" y="4" width="2" height="11" fill="#fff"/>
           <rect x="11" y="1" width="1" height="1" fill="#fff"/>
@@ -212,16 +206,14 @@ h1{
           <rect x="5" y="8" width="6" height="1" fill="#888"/>
           <rect x="5" y="10" width="4" height="1" fill="#888"/>
           <rect x="5" y="12" width="6" height="1" fill="#888"/>
-        </svg>
-      </div>
-      <a class="btn" href="resume/"><u>R</u>ESUME</a>
-      <p>Year 2 Electrical Engineering at NUS. Internships, research, skills and credentials, all on one page.</p>
+        </svg></div>
+      <p class="lede"><b>Year 2 Electrical Engineering at NUS.</b> Internships, research, skills and credentials, all on one page.</p>
       <ul class="news">
         <li>BeeX subsea RF antenna: 87% cost cut</li>
         <li>Self-designed liquid engine: 540&nbsp;N peak thrust</li>
         <li>2 balloon flights on my own avionics</li>
       </ul>
-      <p class="small">Prefer imageboards? Try the <a href="eng/" style="color:var(--link)">[futaba] edition</a>.</p>
+      <p class="small">Prefer imageboards? Try the <a href="eng/">[futaba] edition</a>.</p>
     </div>
   </section>
 
