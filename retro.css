@@ -3,7 +3,7 @@
    IDEA    a 1996 computer-catalogue page (white caps tabs over coloured panels) on a starfield
    PICTURE each page is one big catalogue panel holding a white sheet of content
    COLOUR  deep space #000018, yellow title with red shadow; page colours olive, rose, cornflower
-   TYPE    Oswald title, Jost (Futura-like) caps tabs, Arial body, Courier New for data
+   TYPE    Oswald only for the site name; Jost for every heading, tab and label; Arial body; Courier New for data
    Tweak the variables below to restyle every page at once.
    Pages load Jost and Oswald from Google Fonts; the fallbacks are Futura and Arial Narrow. */
 
@@ -128,7 +128,7 @@ h2 {
   font: 800 18px/1.15 var(--tab); letter-spacing: .12em; text-transform: uppercase;
 }
 .sheet > h2:first-child { margin-top: 0; }
-h3 { margin: 0; font: bold 19px/1.35 var(--serif); }
+h3 { margin: 0; font: 700 19px/1.35 var(--tab); }
 p { margin: 0 0 14px; }
 .muted { color: var(--muted); }
 .mono { font-family: var(--mono); }
@@ -166,14 +166,14 @@ mark { background: var(--hl); padding: 0 2px; }
 
 .stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 10px; margin: 18px 0 14px; }
 .stats div { padding: 10px; text-align: center; background: #fff; border: 2px solid #000; box-shadow: 4px 4px 0 #000; }
-.stats b { display: block; font: 700 30px/1.1 var(--head); color: var(--red); }
+.stats b { display: block; font: 800 28px/1.15 var(--tab); color: var(--red); }
 .stats span { display: block; font: 500 13px/1.35 var(--tab); }
 
 table.grid { width: 100%; border-collapse: separate; border-spacing: 2px; border: 2px outset var(--silver); font-size: 15px; }
 table.grid th { background: var(--navy); color: #fff; font: bold 13px var(--sans); text-align: left; padding: 4px 8px; }
 table.grid td { background: #f4f4f4; border: 1px inset var(--silver); padding: 6px 8px; vertical-align: top; }
 table.grid td.n { font-family: var(--mono); white-space: nowrap; }
-.badge { display: inline-block; padding: 0 6px; font: bold 12px/1.6 var(--sans); background: #008000; color: #fff; }
+.badge { display: inline-block; padding: 0 6px; font: 700 12px/1.6 var(--tab); background: #008000; color: #fff; }
 
 .cols { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 14px; }
 .box { padding: 10px 12px; background: #f4f4f4; border: 2px groove var(--silver); }
