@@ -3,32 +3,46 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>PWR-001 · BEAR-14: UREx power distribution board · Sai Wai Phyo</title>
+<title>PWR-001 · BEAR-14: UREx power distribution board · 9V1WP</title>
 <meta name="description" content="Design, ground testing and first flight of the UREx power distribution board on BEAR-14 (NUS TEH HALIA-1): buck-boost 5 V, switched rails, current sensing and closed-loop battery heating to 33.5 km.">
 <meta property="og:title" content="BEAR-14: UREx power distribution board">
 <meta property="og:type" content="article">
 <meta property="og:image" content="stack-assembled.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&amp;family=IBM+Plex+Mono:wght@400;500;600&amp;display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jost:ital,wght@0,500;0,600;0,700;0,800;1,500&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&amp;family=IBM+Plex+Mono:wght@400;500;600&amp;display=swap">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css">
 <link rel="stylesheet" href="../blog.css">
 <script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
-<script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/contrib/auto-render.min.js" onload="renderMathInElement(document.body,{delimiters:[{left:'\\[',right:'\\]',display:true},{left:'\\(',right:'\\)',display:false}],throwOnError:false})"></script>
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/contrib/auto-render.min.js"></script>
+<script>
+/* Render \( \) and \[ \] math once KaTeX has loaded. Kept as an inline script, not an onload attribute,
+   so it also runs under content security policies that block inline event handlers. */
+document.addEventListener("DOMContentLoaded", function () {
+  if (window.renderMathInElement) renderMathInElement(document.body, {
+    delimiters: [{left: "\\[", right: "\\]", display: true}, {left: "\\(", right: "\\)", display: false}],
+    throwOnError: false
+  });
+});
+</script>
 </head>
 <body>
 
 <header class="site-head">
 <div class="wrap">
-<a class="brand" href="../">SAI WAI PHYO / ENGINEERING NOTES</a>
+<a class="brand" href="../../">9V1WP<small>Engineering notes</small></a>
 <nav aria-label="Site">
-<a href="/">Home</a>
-<a href="../">Register</a>
+<a href="../../">Home</a>
+<a href="../../projects/">Projects</a>
+<a href="../" aria-current="page">Blog</a>
+<a href="../../resume/">Resume</a>
 <a href="#sources">Sources</a>
 </nav>
 </div>
 </header>
 
+<div class="post-card">
+<div class="post-tab">Blog · PWR-001</div>
 <main class="wrap">
 
 <div class="crumbs"><a href="../">Register</a> / Power Electronics / PWR-001</div>
@@ -195,7 +209,7 @@
 
 <h3><span class="no">4.4</span>Battery pack and heater</h3>
 <div class="note-row">
-<p>The flight pack is wrapped in polyimide tape with a DS18B20 one-wire sensor and a 60 °C self-limiting PTC heater bonded to the cells (<a href="#fig-6">FIG. 6</a>). The controller is bang-bang with hysteresis: heater on at \(T_\mathrm{bat} \le 15\,^\circ\mathrm{C}\), off at \(T_\mathrm{bat} \ge 20\,^\circ\mathrm{C}\), and forced off if the sensor returns the DS18B20 disconnected value (−127 °C), so a sensor fault can't latch the heater on.<sup class="sn-ref"><a href="#sn-2" id="snr-2">2</a></sup></p>
+<p>The flight pack is wrapped in polyimide tape with a DS18B20 one-wire sensor and a 60 °C self-limiting PTC heater bonded to the cells (<a href="#fig-6">FIG. 6</a>). The controller is bang-bang with hysteresis: heater on at \(T_\mathrm{bat} \le 15\,{}^\circ\mathrm{C}\), off at \(T_\mathrm{bat} \ge 20\,{}^\circ\mathrm{C}\), and forced off if the sensor returns the DS18B20 disconnected value (−127 °C), so a sensor fault can't latch the heater on.<sup class="sn-ref"><a href="#sn-2" id="snr-2">2</a></sup></p>
 <aside class="sn" id="sn-2"><span class="n">2</span>The dedicated battery one-wire bus read unreliably during integration, so for BEAR-14 the sensor moved to the second (external) one-wire port.</aside>
 </div>
 
@@ -333,8 +347,8 @@
 <tr><td class="m"><a href="https://docs.google.com/presentation/d/1S9HJdyHQ6k4VyLWnDUlSETUxE1U7G97AkWTl4FFBxv4">BEAR-14 NUS TEH HALIA-1</a></td><td class="m">Google Slides</td><td>The original BEAR-14 deck</td></tr>
 <tr><td class="m"><a href="../rf-001-bear13-comms-board/star-avionics-stack-report.pdf">star-avionics-stack-report.pdf</a></td><td class="m">PDF, 26 pp</td><td>UREx report covering both flights</td></tr>
 <tr><td class="m"><a href="../rf-001-bear13-comms-board/star-avionics-stack-report-latex.zip">star-avionics-stack-report-latex.zip</a></td><td class="m">LaTeX + Python</td><td>Report source and the scripts that regenerate every number here</td></tr>
-<tr><td class="m"><a href="https://github.com/RandomAerospace/power_stuff">power_stuff</a></td><td class="m">KiCad</td><td>PDB schematic, layout and BOM</td></tr>
 <tr><td class="m"><a href="https://github.com/RandomAerospace/BEAR13_FIRMWARE">BEAR13_FIRMWARE</a></td><td class="m">Arduino + CSV</td><td>Firmware for both boards and raw aprs.fi exports</td></tr>
+<tr><td class="m"><a href="https://github.com/RandomAerospace/power_stuff">power_stuff</a></td><td class="m">KiCad</td><td>PDB schematic, layout and BOM</td></tr>
 </tbody>
 </table></div>
 </div>
@@ -380,11 +394,13 @@
 </nav>
 
 </main>
+</div>
 
 <footer class="site-foot">
+<div class="construct"><span>This site is always under construction. Pardon the dust!</span></div>
 <div class="wrap">
-<span>© 2026 Sai Wai Phyo · 9V1WP</span>
-<span><a href="/">Home</a> · <a href="https://github.com/RandomAerospace/saiwaiphyo.github.io">Source</a></span>
+<span>© 2026 9V1WP</span>
+<span><a href="../../">Home</a> · <a href="../../projects/">Projects</a> · <a href="../">Blog</a> · <a href="../../resume/">Resume</a> · <a href="https://github.com/RandomAerospace/saiwaiphyo.github.io">Source</a></span>
 </div>
 </footer>
 

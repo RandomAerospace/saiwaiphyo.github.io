@@ -3,31 +3,45 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>RF-001 · BEAR-13: comms board and a 1.28 GHz video downlink · Sai Wai Phyo</title>
+<title>RF-001 · BEAR-13: comms board and a 1.28 GHz video downlink · 9V1WP</title>
 <meta name="description" content="The communications board and live analogue video downlink flown on BEAR-13 (Project Strato TV), and a link budget that explains why the picture died at 46 km.">
 <meta property="og:title" content="BEAR-13: comms board and a 1.28 GHz video downlink">
 <meta property="og:type" content="article">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&amp;family=IBM+Plex+Mono:wght@400;500;600&amp;display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jost:ital,wght@0,500;0,600;0,700;0,800;1,500&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&amp;family=IBM+Plex+Mono:wght@400;500;600&amp;display=swap">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css">
 <link rel="stylesheet" href="../blog.css">
 <script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
-<script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/contrib/auto-render.min.js" onload="renderMathInElement(document.body,{delimiters:[{left:'\\[',right:'\\]',display:true},{left:'\\(',right:'\\)',display:false}],throwOnError:false})"></script>
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/contrib/auto-render.min.js"></script>
+<script>
+/* Render \( \) and \[ \] math once KaTeX has loaded. Kept as an inline script, not an onload attribute,
+   so it also runs under content security policies that block inline event handlers. */
+document.addEventListener("DOMContentLoaded", function () {
+  if (window.renderMathInElement) renderMathInElement(document.body, {
+    delimiters: [{left: "\\[", right: "\\]", display: true}, {left: "\\(", right: "\\)", display: false}],
+    throwOnError: false
+  });
+});
+</script>
 </head>
 <body>
 
 <header class="site-head">
 <div class="wrap">
-<a class="brand" href="../">SAI WAI PHYO / ENGINEERING NOTES</a>
+<a class="brand" href="../../">9V1WP<small>Engineering notes</small></a>
 <nav aria-label="Site">
-<a href="/">Home</a>
-<a href="../">Register</a>
+<a href="../../">Home</a>
+<a href="../../projects/">Projects</a>
+<a href="../" aria-current="page">Blog</a>
+<a href="../../resume/">Resume</a>
 <a href="#sources">Sources</a>
 </nav>
 </div>
 </header>
 
+<div class="post-card">
+<div class="post-tab">Blog · RF-001</div>
 <main class="wrap">
 
 <div class="crumbs"><a href="../">Register</a> / RF &amp; Avionics / RF-001</div>
@@ -443,11 +457,13 @@
 </nav>
 
 </main>
+</div>
 
 <footer class="site-foot">
+<div class="construct"><span>This site is always under construction. Pardon the dust!</span></div>
 <div class="wrap">
-<span>© 2026 Sai Wai Phyo · 9V1WP</span>
-<span><a href="/">Home</a> · <a href="https://github.com/RandomAerospace/saiwaiphyo.github.io">Source</a></span>
+<span>© 2026 9V1WP</span>
+<span><a href="../../">Home</a> · <a href="../../projects/">Projects</a> · <a href="../">Blog</a> · <a href="../../resume/">Resume</a> · <a href="https://github.com/RandomAerospace/saiwaiphyo.github.io">Source</a></span>
 </div>
 </footer>
 

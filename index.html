@@ -3,704 +3,261 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Sai Wai Phyo — Emerging Engineer</title>
-<meta name="description" content="Sai Wai Phyo — Emerging Engineer. Propulsion, RF systems, aerospace.">
+<title>9V1WP</title>
+<meta name="claude:search" content="A 1990s-style personal home page for an engineering student and amateur radio operator, callsign 9V1WP. A starfield background, a scrolling marquee, a tiled wall of animated 88x31 GIF buttons and two catalogue-style bars, white caps tabs over coloured drop-shadowed panels in the manner of a mid-90s computer maker homepage, lead to Projects and the Resume. Like a hand-coded GeoCities homepage, in plain HTML and CSS.">
+<meta name="description" content="9V1WP: rockets, radios and balloons. Projects, build logs and resume.">
 <link rel="canonical" href="https://9v1wp.com/">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jost:ital,wght@0,400;0,500;0,700;0,800;1,400&display=swap">
 <style>
-  /* Academic Brutalist — Information density over aesthetics */
-  :root {
-    --black: #000000;
-    --white: #ffffff;
-    --gray: #666666;
-    --light-gray: #f0f0f0;
-    --border: #000000;
-    --accent: #cc0000; /* single red accent, like a correction pen */
-  }
+/*
+  VOICE   a hand-coded 1997 homepage: proud, a little goofy, fully working
+  IDEA    a 1996 computer-catalogue homepage floating over a starfield
+  PICTURE pixel-art rocket and resume page, drawn as crisp SVG "GIFs"
+  COLOUR  deep space #000018, Win silver #c0c0c0, title-bar navy #000080, yellow #ffff00 accent
+  TYPE    Jost for the title, tabs, headings and labels (matching the document headers); Arial body; Courier for the ticker
+  LAYOUT  centred 760px column: header, marquee, two catalogue bars (tab over a coloured panel), links, badges
+*/
+:root{
+  --space:#000018; --silver:#c0c0c0; --hi:#ffffff; --lo:#808080; --dk:#000000;
+  --navy:#000080; --bar2:#1084d0; --yellow:#ffff00; --link:#0000ee; --visited:#551a8b;
+  color-scheme:dark;
+}
+*{box-sizing:border-box;min-width:0}
+html{background:var(--space)}
+body{
+  margin:0; color:#fff; font:16px/1.45 Arial,Helvetica,sans-serif; overflow-x:clip;
+  /* tiled starfield, the 90s way: a small repeating tile */
+  background:
+    radial-gradient(1px 1px at 20px 30px,#fff 50%,transparent 51%),
+    radial-gradient(1px 1px at 90px 140px,#fff 50%,transparent 51%),
+    radial-gradient(2px 2px at 150px 60px,#ffffcc 50%,transparent 51%),
+    radial-gradient(1px 1px at 60px 190px,#aac 50%,transparent 51%),
+    radial-gradient(1px 1px at 180px 170px,#fff 50%,transparent 51%),
+    radial-gradient(1.5px 1.5px at 120px 100px,#ccf 50%,transparent 51%),
+    var(--space);
+  background-size:200px 200px;
+}
+.page{max-width:760px;margin:0 auto;padding:18px 12px 28px}
+a{color:#66ccff}
+a:visited{color:#cc99ff}
+a:hover{color:var(--yellow)}
+a:focus-visible{outline:2px dotted var(--yellow);outline-offset:3px}
 
-  * {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
-  }
+/* header */
+.head{display:flex;align-items:center;justify-content:center;gap:18px;text-align:center;margin:6px 0 10px}
+.head svg{width:84px;height:auto;flex:none;image-rendering:pixelated}
+h1{
+  margin:0;font:800 clamp(38px,8vw,64px)/1.02 Jost,Futura,"Century Gothic",sans-serif;color:var(--yellow);
+  text-transform:uppercase;letter-spacing:.06em;text-shadow:3px 3px 0 #c00000,5px 5px 0 #000;text-wrap:balance
+}
+.sub{margin:6px 0 0;font:italic 18px/1.3 Jost,Futura,"Century Gothic",sans-serif;color:#ccccff}
 
-  body {
-    font-family: "Times New Roman", Times, serif;
-    font-size: 14px;
-    line-height: 1.5;
-    color: var(--black);
-    background: var(--white);
-    max-width: 900px;
-    margin: 0 auto;
-    padding: 40px 20px;
-  }
+/* marquee strip */
+.ticker{
+  margin:12px 0 16px;background:#000;color:#00ff00;font:15px/1 "Courier New",Courier,monospace;
+  border:3px inset var(--silver);padding:7px 0;white-space:nowrap;overflow:hidden
+}
+.ticker marquee{display:block}
+.rainbow{height:6px;border:0;margin:16px 0;
+  background:linear-gradient(90deg,#f00,#f80,#ff0,#0f0,#0cf,#00f,#90f,#f00)}
 
-  /* Header — pure information, no decoration */
-  header {
-    border-bottom: 2px solid var(--black);
-    padding-bottom: 16px;
-    margin-bottom: 24px;
-  }
+/* catalogue bars, after dell.com 1996: white caps tab over a coloured, drop-shadowed panel */
+.cards{display:grid;gap:30px;padding-right:10px}
+.card{position:relative}
+.tab{
+  position:relative;z-index:2;display:inline-block;margin:0 0 0 0;max-width:calc(100% - 120px);
+  background:#fff;border:2px solid #000;box-shadow:4px 4px 0 #000
+}
+.tab a{
+  display:block;padding:11px 18px 10px;color:#000 !important;text-decoration:none;
+  font:800 22px/1 Jost,Futura,"Century Gothic",sans-serif;letter-spacing:.14em;text-transform:uppercase
+}
+.tab a::after{content:" \25B8";color:var(--c)}
+.tab a:hover{background:var(--yellow)}
+.tab a:focus-visible{outline:3px dotted var(--yellow);outline-offset:4px}
+.panel{
+  position:relative;margin-top:-6px;padding:22px 150px 18px 20px;background:var(--c);color:#000;
+  box-shadow:10px 10px 0 rgba(140,140,160,.55);display:flex;flex-direction:column;gap:12px;
+  font:16px/1.5 Arial,Helvetica,sans-serif
+}
+.panel p{margin:0}
+.panel .lede b{font-weight:700}
+.art{position:absolute;right:-6px;top:-46px;width:140px;height:140px;filter:drop-shadow(6px 6px 0 rgba(0,0,0,.55))}
+.art svg{width:100%;height:100%;image-rendering:pixelated}
+.c-p{--c:#a3a33a}
+.c-r{--c:#cd6b6b}
+.news{margin:0;padding:10px 10px 10px 28px;background:#fff;font-size:14px;
+  border:2px solid;border-color:var(--lo) var(--hi) var(--hi) var(--lo)}
+.news li+li{margin-top:6px}
+.news{font-family:Arial,Helvetica,sans-serif}
+.news a{color:var(--link)} .news a:visited{color:var(--visited)}
+.new{display:inline-block;background:#f00;color:#ff0;font:700 11px/1 Jost,Futura,sans-serif;padding:2px 4px;margin-right:4px;vertical-align:1px}
+.small{font-size:15px}
+.panel .small a{color:#000080}
 
-  header h1 {
-    font-size: 28px;
-    font-weight: bold;
-    letter-spacing: 0;
-    margin-bottom: 4px;
-  }
+/* links box */
+.box{border:2px ridge var(--silver);padding:12px 14px;margin-top:22px;background:rgba(0,0,40,.75)}
+.box h2{margin:0 0 10px;font:800 20px/1 Jost,Futura,"Century Gothic",sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--yellow)}
+.box ul{margin:0;padding-left:22px;columns:2 220px;column-gap:24px}
+.box li{margin:3px 0;break-inside:avoid}
 
-  header .subtitle {
-    font-size: 14px;
-    color: var(--gray);
-    font-style: italic;
-    margin-bottom: 8px;
-  }
+/* footer */
+.construct{
+  margin:22px 0 14px;padding:8px 12px;text-align:center;color:#000;font:bold 15px/1.3 Arial,sans-serif;
+  background:repeating-linear-gradient(-45deg,#ffcc00 0 14px,#000 14px 28px);
+}
+.construct span{background:#ffcc00;padding:2px 8px;display:inline-block}
+/* GIF wall: real animated 88x31 buttons, tiled edge to edge at 2x */
+.wall{display:grid;grid-template-columns:repeat(auto-fill,176px);justify-content:center;margin:14px 0;
+  padding:6px;background:#000;border:3px ridge var(--silver)}
+.wall a,.wall span{display:block;line-height:0}
+.wall img{width:176px;height:62px;image-rendering:pixelated;display:block}
+.wall a:hover img{filter:brightness(1.25)}
+.wall a:focus-visible{outline-offset:-3px}
+.foot{text-align:center;font-size:13px;color:#aab;margin:6px 0 0;line-height:1.6}
+.blink{animation:blink 1s steps(1) infinite}
+@keyframes blink{50%{visibility:hidden}}
+@media (prefers-reduced-motion:reduce){.blink{animation:none}}
 
-  header .contact-line {
-    font-size: 13px;
-    font-family: "Courier New", monospace;
-  }
-
-  header .contact-line a {
-    color: var(--black);
-    text-decoration: none;
-    border-bottom: 1px solid var(--black);
-  }
-
-  header .contact-line a:hover {
-    color: var(--accent);
-    border-bottom-color: var(--accent);
-  }
-
-  header .contact-line span {
-    margin: 0 8px;
-    color: var(--gray);
-  }
-
-  /* Navigation — plain text links */
-  nav {
-    margin-bottom: 32px;
-    font-size: 13px;
-    font-family: "Courier New", monospace;
-  }
-
-  nav a {
-    color: var(--black);
-    text-decoration: none;
-    margin-right: 20px;
-    border-bottom: 1px solid transparent;
-  }
-
-  nav a:hover {
-    border-bottom: 1px solid var(--black);
-  }
-
-  /* Section headers */
-  h2 {
-    font-size: 16px;
-    font-weight: bold;
-    text-transform: uppercase;
-    letter-spacing: 2px;
-    border-bottom: 1px solid var(--black);
-    padding-bottom: 4px;
-    margin-bottom: 16px;
-    margin-top: 32px;
-  }
-
-  h3 {
-    font-size: 14px;
-    font-weight: bold;
-    margin-bottom: 4px;
-  }
-
-  /* Profile section */
-  .profile {
-    margin-bottom: 24px;
-    font-size: 14px;
-    line-height: 1.7;
-  }
-
-  /* Stats bar — the numbers that matter */
-  .stats-bar {
-    display: grid;
-    grid-template-columns: repeat(4, 1fr);
-    border: 1px solid var(--black);
-    margin-bottom: 32px;
-  }
-
-  .stat {
-    padding: 12px;
-    border-right: 1px solid var(--black);
-    text-align: center;
-  }
-
-  .stat:last-child {
-    border-right: none;
-  }
-
-  .stat-number {
-    font-size: 22px;
-    font-weight: bold;
-    font-family: "Courier New", monospace;
-    color: var(--accent);
-    display: block;
-  }
-
-  .stat-label {
-    font-size: 11px;
-    color: var(--gray);
-    text-transform: uppercase;
-    letter-spacing: 1px;
-  }
-
-  /* Project entries */
-  .project {
-    margin-bottom: 28px;
-    padding-bottom: 28px;
-    border-bottom: 1px dashed #ccc;
-  }
-
-  .project:last-child {
-    border-bottom: none;
-  }
-
-  .project-header {
-    display: flex;
-    justify-content: space-between;
-    align-items: baseline;
-    margin-bottom: 6px;
-  }
-
-  .project-title {
-    font-size: 15px;
-    font-weight: bold;
-  }
-
-  .project-date {
-    font-size: 12px;
-    color: var(--gray);
-    font-family: "Courier New", monospace;
-    white-space: nowrap;
-  }
-
-  .project-org {
-    font-size: 13px;
-    font-style: italic;
-    color: var(--gray);
-    margin-bottom: 6px;
-  }
-
-  .project-desc {
-    font-size: 13px;
-    line-height: 1.6;
-    margin-bottom: 8px;
-  }
-
-  /* Tags */
-  .tags {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 4px;
-    margin-top: 8px;
-  }
-
-  .tag {
-    font-family: "Courier New", monospace;
-    font-size: 11px;
-    border: 1px solid var(--black);
-    padding: 1px 6px;
-    background: var(--white);
-  }
-
-  .tag.highlight {
-    background: var(--black);
-    color: var(--white);
-  }
-
-  /* Metrics */
-  .metrics {
-    background: var(--light-gray);
-    border-left: 3px solid var(--accent);
-    padding: 8px 12px;
-    margin: 8px 0;
-    font-family: "Courier New", monospace;
-    font-size: 12px;
-  }
-
-  .metrics span {
-    display: inline-block;
-    margin-right: 20px;
-    font-weight: bold;
-  }
-
-  /* Skills table */
-  .skills-grid {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 0;
-    border: 1px solid var(--black);
-    margin-bottom: 16px;
-  }
-
-  .skill-category {
-    padding: 12px;
-    border-right: 1px solid var(--black);
-    border-bottom: 1px solid var(--black);
-  }
-
-  .skill-category:nth-child(even) {
-    border-right: none;
-  }
-
-  .skill-category:nth-last-child(-n+2) {
-    border-bottom: none;
-  }
-
-  .skill-category h4 {
-    font-size: 12px;
-    font-weight: bold;
-    text-transform: uppercase;
-    letter-spacing: 1px;
-    margin-bottom: 6px;
-    color: var(--accent);
-  }
-
-  .skill-category p {
-    font-size: 12px;
-    font-family: "Courier New", monospace;
-    line-height: 1.8;
-    color: var(--gray);
-  }
-
-  /* Experience entries */
-  .experience {
-    margin-bottom: 20px;
-  }
-
-  .exp-header {
-    display: flex;
-    justify-content: space-between;
-    align-items: baseline;
-  }
-
-  .exp-date {
-    font-size: 12px;
-    color: var(--gray);
-    font-family: "Courier New", monospace;
-    white-space: nowrap;
-  }
-
-  .exp-bullets {
-    margin: 6px 0 0 16px;
-    font-size: 13px;
-    line-height: 1.7;
-  }
-
-  .exp-bullets li {
-    margin-bottom: 3px;
-  }
-
-  /* Credentials */
-  .credentials {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 12px;
-    margin-bottom: 16px;
-  }
-
-  .credential {
-    border: 1px solid var(--black);
-    padding: 10px;
-    font-size: 12px;
-  }
-
-  .credential .cred-title {
-    font-weight: bold;
-    margin-bottom: 2px;
-  }
-
-  .credential .cred-detail {
-    font-family: "Courier New", monospace;
-    color: var(--gray);
-  }
-
-  /* Footer */
-  footer {
-    margin-top: 40px;
-    padding-top: 16px;
-    border-top: 2px solid var(--black);
-    font-size: 12px;
-    color: var(--gray);
-    font-family: "Courier New", monospace;
-    display: flex;
-    justify-content: space-between;
-  }
-
-  /* Status indicator */
-  .status {
-    display: inline-block;
-    width: 8px;
-    height: 8px;
-    background: var(--accent);
-    border-radius: 50%;
-    margin-right: 6px;
-    animation: pulse 2s infinite;
-  }
-
-  @keyframes pulse {
-    0%, 100% { opacity: 1; }
-    50% { opacity: 0.3; }
-  }
-
-  .availability {
-    font-family: "Courier New", monospace;
-    font-size: 12px;
-    margin-bottom: 24px;
-    padding: 8px 12px;
-    border: 1px solid var(--black);
-    display: inline-block;
-  }
-
-  /* Links */
-  a {
-    color: var(--black);
-  }
-
-  a:hover {
-    color: var(--accent);
-  }
-
-  /* Theme switch — a quiet way into the imageboard version */
-  .theme-switch {
-    position: absolute;
-    top: 8px;
-    right: 12px;
-    font-family: "Courier New", monospace;
-    font-size: 11px;
-    color: var(--gray);
-  }
-  .theme-switch a { color: var(--gray); text-decoration: none; }
-  .theme-switch a:hover { color: var(--accent); }
-
-  /* Print friendliness */
-  @media print {
-    .status { animation: none; }
-    body { font-size: 12px; }
-    .theme-switch { display: none; }
-  }
-
-  @media (max-width: 600px) {
-    .stats-bar { grid-template-columns: repeat(2, 1fr); }
-    .skills-grid { grid-template-columns: 1fr; }
-    .credentials { grid-template-columns: 1fr; }
-    .project-header { flex-direction: column; }
-  }
+@media (max-width:600px){
+  .head{flex-direction:column;gap:8px}
+  .panel{padding:94px 16px 16px}
+  .art{width:104px;height:104px;top:-20px;right:-4px}
+  .tab{max-width:calc(100% - 96px)}
+  .tab a{font-size:19px;letter-spacing:.1em;padding:12px 12px 11px}
+  .box ul{columns:1}
+  .wall{grid-template-columns:repeat(2,minmax(0,1fr));padding:4px}
+  .wall img{width:100%;height:auto}
+}
 </style>
 </head>
 <body>
+<div class="page">
 
-<div class="theme-switch">[<a href="eng/" title="Switch to the imageboard version">futaba</a>]</div>
-
-<header>
-  <h1>Sai Wai Phyo</h1>
-  <div class="subtitle">Emerging Engineer — Robotics · RF Systems · Aerospace Propulsion</div>
-  <div class="contact-line">
-    <a href="mailto:e1527360@u.nus.edu">e1527360@u.nus.edu</a>
-    <span>·</span>
-    <a href="https://drive.google.com/file/d/1zwjKW01_G8EqG-WdmPTag42tZ5hW-RcL/view?usp=sharing" target="_blank">Portfolio</a>
-    <span>·</span>
-    <a href="https://twitter.com/RcSboii" target="_blank">@RcSboii</a>
-    <span>·</span>
-    <a href="https://linkedin.com/in/saiwaiphyord180" target="_blank">LinkedIn</a>
-    <span>·</span>
-    <a href="https://github.com/RandomAerospace" target="_blank">GitHub/RandomAerospace</a>
-    <span>·</span>
-    Singapore
+<header class="head">
+  <!-- pixel rocket -->
+  <svg viewBox="0 0 16 24" shape-rendering="crispEdges" aria-hidden="true">
+    <rect x="7" y="0" width="2" height="1" fill="#f33"/>
+    <rect x="6" y="1" width="4" height="2" fill="#f33"/>
+    <rect x="5" y="3" width="6" height="11" fill="#eee"/>
+    <rect x="9" y="3" width="2" height="11" fill="#aaa"/>
+    <rect x="7" y="6" width="2" height="2" fill="#39f"/>
+    <rect x="3" y="11" width="2" height="5" fill="#f33"/>
+    <rect x="11" y="11" width="2" height="5" fill="#c00"/>
+    <rect x="5" y="14" width="6" height="2" fill="#666"/>
+    <rect x="6" y="16" width="4" height="2" fill="#ff0"/>
+    <rect x="7" y="18" width="2" height="3" fill="#f80"/>
+    <rect x="6" y="18" width="1" height="1" fill="#f80"/>
+    <rect x="9" y="18" width="1" height="1" fill="#f80"/>
+    <rect x="7" y="21" width="2" height="1" fill="#f00"/>
+  </svg>
+  <div>
+    <h1>9V1WP</h1>
+    <p class="sub">Rockets, radios &amp; balloons</p>
   </div>
 </header>
 
-<nav>
-  <a href="#profile">Profile</a>
-  <a href="#projects">Projects</a>
-  <a href="#experience">Experience</a>
-  <a href="#skills">Skills</a>
-  <a href="#credentials">Credentials</a>
-  <a href="blog/">Blog</a>
-</nav>
-
-<div class="availability">
-  <span class="status"></span>
-  Incoming: 6-month internship · May – Dec · San Francisco, USA
+<div class="ticker">
+  <marquee scrollamount="5">*** Welcome to my corner of the World Wide Web! *** NEW: two flight logs from the stratosphere in the Blog *** Click PROJECTS to see what I build, or RESUME for the paperwork *** 73 de 9V1WP ***</marquee>
 </div>
 
-<!-- PROFILE -->
-<section id="profile">
-  <h2>Profile</h2>
-  <div class="profile">
-    <p>
-      I build hardware that has to work in environments where failure is not an option. From liquid rocket engines at 650psi to subsea RF antenna systems to stratospheric payloads. My core strength is systems integration across mechanical, electrical, and software domains: taking a subsystem from requirements to test and operation.
-    </p>
-    <br>
-    <p>
-      Currently a Year 2 Electrical Engineering student at NUS. Formerly Aeronautical Engineering (Diploma, GPA 3.75/4.0) at Singapore Polytechnic. Self-taught in liquid propulsion, RF systems integration, FPGA-based signal processing, and embedded systems. Not from coursework but from building things and letting reality correct the model.
-  </div>
+<main class="cards">
 
-  <div class="stats-bar">
-    <div class="stat">
-      <span class="stat-number">87%</span>
-      <span class="stat-label">Cost reduction, BeeX subsea RF antenna</span>
+  <section class="card c-p" aria-labelledby="t-proj">
+    <h2 class="tab" id="t-proj"><a href="projects/">Projects</a></h2>
+    <div class="panel">
+      <div class="art"><svg viewBox="0 0 16 16" shape-rendering="crispEdges" aria-hidden="true">
+          <rect x="5" y="1" width="6" height="1" fill="#fff"/>
+          <rect x="4" y="2" width="8" height="1" fill="#fff"/>
+          <rect x="3" y="3" width="10" height="4" fill="#fff"/>
+          <rect x="10" y="3" width="3" height="4" fill="#ccc"/>
+          <rect x="4" y="7" width="8" height="1" fill="#ddd"/>
+          <rect x="5" y="8" width="6" height="1" fill="#ccc"/>
+          <rect x="7" y="9" width="2" height="1" fill="#aaa"/>
+          <rect x="7" y="10" width="1" height="2" fill="#000"/>
+          <rect x="6" y="12" width="4" height="3" fill="#ff0"/>
+          <rect x="8" y="12" width="2" height="3" fill="#c90"/>
+          <rect x="10" y="11" width="1" height="1" fill="#f00"/>
+          <rect x="11" y="10" width="1" height="1" fill="#f00"/>
+        </svg></div>
+      <p class="lede"><b>Liquid rocket engines, balloon avionics</b> and RF boards, from first sketch to flight. Each project leads on to its full write-up in the Blog.</p>
+      <ul class="news">
+        <li><span class="new blink">NEW!</span><a href="blog/pwr-001-bear14-urex-pdb/">BEAR-14: the UREx power distribution board</a></li>
+        <li><span class="new blink">NEW!</span><a href="blog/rf-001-bear13-comms-board/">BEAR-13: comms board and a 1.28 GHz live video downlink</a></li>
+      </ul>
+      <p class="small">Or go straight to <a href="blog/">the Blog</a>.</p>
     </div>
-    <div class="stat">
-      <span class="stat-number">46%</span>
-      <span class="stat-label">Sea trial data throughput increase</span>
+  </section>
+
+  <section class="card c-r" aria-labelledby="t-res">
+    <h2 class="tab" id="t-res"><a href="resume/">Resume</a></h2>
+    <div class="panel">
+      <div class="art"><svg viewBox="0 0 16 16" shape-rendering="crispEdges" aria-hidden="true">
+          <rect x="3" y="1" width="8" height="14" fill="#fff"/>
+          <rect x="11" y="4" width="2" height="11" fill="#fff"/>
+          <rect x="11" y="1" width="1" height="1" fill="#fff"/>
+          <rect x="11" y="2" width="2" height="2" fill="#ccc"/>
+          <rect x="13" y="4" width="1" height="12" fill="#000"/>
+          <rect x="3" y="15" width="11" height="1" fill="#000"/>
+          <rect x="5" y="4" width="5" height="1" fill="#000080"/>
+          <rect x="5" y="6" width="6" height="1" fill="#888"/>
+          <rect x="5" y="8" width="6" height="1" fill="#888"/>
+          <rect x="5" y="10" width="4" height="1" fill="#888"/>
+          <rect x="5" y="12" width="6" height="1" fill="#888"/>
+        </svg></div>
+      <p class="lede"><b>Year 2 Electrical Engineering at NUS.</b> Internships, research, skills and credentials, all on one page.</p>
+      <ul class="news">
+        <li>BeeX subsea RF antenna: 87% cost cut</li>
+        <li>Self-designed liquid engine: 540&nbsp;N peak thrust</li>
+        <li>2 balloon flights on my own avionics</li>
+      </ul>
     </div>
-    <div class="stat">
-      <span class="stat-number">540N</span>
-      <span class="stat-label">Peak thrust, self-designed LRE</span>
-    </div>
-    <div class="stat">
-      <span class="stat-number">2</span>
-      <span class="stat-label">Balloon flights with self-designed avionics</span>
-    </div>
-  </div>
+  </section>
+
+</main>
+
+<hr class="rainbow">
+
+<section class="box" aria-labelledby="links">
+  <h2 id="links">Cool Links</h2>
+  <ul>
+    <li><a href="https://github.com/RandomAerospace">GitHub: RandomAerospace</a></li>
+    <li><a href="https://linkedin.com/in/saiwaiphyord180">LinkedIn</a></li>
+    <li><a href="https://twitter.com/RcSboii">@RcSboii</a></li>
+    <li>E-mail: <a href="mailto:e1527360@u.nus.edu">e1527360@u.nus.edu</a></li>
+    <li><a href="ee2028/">EE2028 STM32 workbench</a></li>
+    <li><a href="https://drive.google.com/file/d/1zwjKW01_G8EqG-WdmPTag42tZ5hW-RcL/view?usp=sharing">Portfolio</a></li>
+  </ul>
 </section>
 
-<!-- PROJECTS -->
-<section id="projects">
-  <h2>Projects</h2>
+<div class="construct"><span>This site is always under construction. Pardon the dust!</span></div>
 
-  <div class="project">
-    <div class="project-header">
-      <div class="project-title">Balloon Experiments with Amateur Radio (BEAR) — Payload Avionics</div>
-      <div class="project-date">Aug 2024 – Present</div>
-    </div>
-    <div class="project-org">SARTS · NUS STAR Centre · Personal</div>
-    <div class="project-desc">
-      Multi-flight high-altitude balloon programme with entirely self-designed and self-built avionics hardware. Three distinct missions flown to date, each with different RF and systems objectives.
-    </div>
-    <div class="metrics">
-      <span>BEAR-11: 7,966m altitude · RTTY/FSK @ 432.600MHz</span>
-      <span>BEAR-12: WSPR on 20m amateur band · super pressure balloon</span>
-      <span>BEAR-13: Live video from stratosphere @ 1.28GHz</span>
-    </div>
-    <div class="project-desc">
-      <strong>BEAR-13 (Live Video):</strong> Custom 4-layer impedance-controlled PCB designed in KiCad with CPW calculator for GNSS RF frontend bandpass filter. ESP32-based state machine handling RF transceiver operation, battery heater control, and altitude-triggered nichrome wire payload cutter. Link budget validated using RF power meter and calibrated attenuators prior to flight. FM carrier modulated by AFSK audio tones from ESP32 DAC @ 144.390MHz. Independently credited on NUS ECE Department official news page.
-    </div>
-    <div class="tags">
-      <span class="tag highlight">Flown Hardware</span>
-      <span class="tag">KiCad 4-layer PCB</span>
-      <span class="tag">RF Link Budget</span>
-      <span class="tag">ESP32 Firmware</span>
-      <span class="tag">FSK/AFSK</span>
-      <span class="tag">GNSS</span>
-      <span class="tag">1.28GHz Video TX</span>
-      <span class="tag">WSPR</span>
-      <span class="tag">Impedance Matching</span>
-    </div>
-    <br>
-    <div style="font-size:12px; font-family: 'Courier New', monospace;">
-      Hardware: <a href="https://github.com/RandomAerospace/COMMS-BOARD" target="_blank">github.com/RandomAerospace/COMMS-BOARD</a> ·
-      Firmware: <a href="https://github.com/RandomAerospace/BEAR13_FIRMWARE" target="_blank">github.com/RandomAerospace/BEAR13_FIRMWARE</a>
-    </div>
-  </div>
+<div class="wall" aria-label="GIF wall">
+  <a href="resume/"><img src="gifs/callsign.gif" width="88" height="31" alt="9V1WP"></a>
+  <a href="projects/"><img src="gifs/rocket.gif" width="88" height="31" alt="Rocket science"></a>
+  <a href="blog/rf-001-bear13-comms-board/"><img src="gifs/balloon.gif" width="88" height="31" alt="BEAR-13 flown"></a>
+  <a href="blog/rf-001-bear13-comms-board/"><img src="gifs/ghz.gif" width="88" height="31" alt="1.28 GHz video downlink"></a>
+  <a href="blog/rf-001-bear13-comms-board/"><img src="gifs/stratosphere.gif" width="88" height="31" alt="Live from the stratosphere"></a>
+  <a href="blog/pwr-001-bear14-urex-pdb/"><img src="gifs/sstv.gif" width="88" height="31" alt="SSTV received"></a>
+  <a href="blog/pwr-001-bear14-urex-pdb/"><img src="gifs/pcb.gif" width="88" height="31" alt="PCB inside"></a>
+  <a href="projects/"><img src="gifs/thrust.gif" width="88" height="31" alt="540 N hotfire"></a>
+  <a href="projects/"><img src="gifs/fpga.gif" width="88" height="31" alt="FPGA"></a>
+  <span><img src="gifs/grid.gif" width="88" height="31" alt="Grid square OJ11 (Singapore)"></span>
+  <a href="mailto:e1527360@u.nus.edu"><img src="gifs/email.gif" width="88" height="31" alt="E-mail me"></a>
+  <a href="https://github.com/RandomAerospace/saiwaiphyo.github.io"><img src="gifs/rmrf.gif" width="88" height="31" alt="$ rm -rf / ... OOPS. no regrets"></a>
+  <a href="resume/"><img src="gifs/auv.gif" width="88" height="31" alt="AUV, subsea"></a>
+  <span><img src="gifs/nojs.gif" width="88" height="31" alt="No JavaScript, 100% HTML and CSS"></span>
+  <span><img src="gifs/bestviewed.gif" width="88" height="31" alt="Best at 800x600"></span>
+  <span><img src="gifs/construction.gif" width="88" height="31" alt="Building..."></span>
+</div>
 
-  <div class="project">
-    <div class="project-header">
-      <div class="project-title">Liquid Propulsion Development — Multiple Engine Variants</div>
-      <div class="project-date">Sep 2022 – Present</div>
-    </div>
-    <div class="project-org">Singapore Polytechnic · Volunteer Technical Lead · Self-directed</div>
-    <div class="project-desc">
-      Self-taught design, fabrication, and hotfire testing of multiple liquid rocket engine variants. Believed to be the only student in Singapore to have independently designed and hotfired liquid engines from scratch. All engines self-funded; all designs originated from first principles rather than copied reference designs.
-    </div>
-    <div class="metrics">
-      <span>V1: 550N · 650psi · N₂O/EtOH · Impinging injector</span>
-      <span>V2: 540N · 400psi · N₂O/IPA · Pintle injector · Design-to-hotfire: 6 months</span>
-      <span>V3: 600N · Regeneratively cooled · AlSi10Mg additive manufactured chamber</span>
-    </div>
-    <div class="project-desc">
-      Full test infrastructure designed and built from scratch: pressure feed system (1200psi, 0.3kg/s N₂O), custom DAQ system (432Hz pressure / 10Hz load cell, Python/Linux), torch ignitor, structural test stand. Mentored 12 students across the programme.
-    </div>
-    <div class="tags">
-      <span class="tag highlight">Hotfire Validated</span>
-      <span class="tag">Pintle Injector</span>
-      <span class="tag">Regen Cooling</span>
-      <span class="tag">Pressure Feed System</span>
-      <span class="tag">Custom DAQ</span>
-      <span class="tag">CATIA</span>
-      <span class="tag">SolidWorks</span>
-      <span class="tag">Additive Manufacturing</span>
-      <span class="tag">GD&T</span>
-    </div>
-  </div>
+<p class="foot">
+  Last updated December 10, 2026 &middot; Singapore<br>
+  &copy; 2026 9V1WP &middot; <a href="https://github.com/RandomAerospace/saiwaiphyo.github.io">view source</a>
+</p>
 
-  <div class="project">
-    <div class="project-header">
-      <div class="project-title">FPGA-Based Spectrum Analyser</div>
-      <div class="project-date">Mar 2026 – Apr 2026</div>
-    </div>
-    <div class="project-org">EE2026 · NUS</div>
-    <div class="project-desc">
-      Band-pass, low-pass, and high-pass digital FIR filters designed and simulated in GNU Radio, then implemented sequentially in Verilog on FPGA. FFT core generated using CMU's SPIRAL FFT Core Generator, configured for target transform size, data bit-width, and LUT/DSP resource constraints.
-    </div>
-    <div class="tags">
-      <span class="tag highlight">Implemented on Silicon</span>
-      <span class="tag">Verilog</span>
-      <span class="tag">GNU Radio</span>
-      <span class="tag">FIR Filters</span>
-      <span class="tag">FFT IP Core</span>
-      <span class="tag">FPGA</span>
-    </div>
-  </div>
-</section>
-
-
-<!-- EXPERIENCE -->
-<section id="experience">
-  <h2>Professional Experience</h2>
-
-  <div class="experience">
-    <div class="exp-header">
-      <h3>Electrical Engineering Intern — BeeX Autonomous Systems</h3>
-      <div class="exp-date">May 2025 – Aug 2025</div>
-    </div>
-    <div class="project-org">Singapore</div>
-    <ul class="exp-bullets">
-      <li>Engineered electrical and mechanical design of potted subsea RF antenna for GNSS/L-Band and MIMO, optimising for spatial and polarisation diversity. <strong>Result: 87% production cost reduction, 46% sea trial data throughput increase.</strong></li>
-      <li>Antenna characterisation via range tests; selection criteria: radiation pattern, polarisation, gain from component datasheets.</li>
-      <li>Component testing and diagnosis of power electronics boards (MOSFET, Ideal Diode Controller) using DC electronic load, DC power supply, multimeter.</li>
-      <li>On-site and lab troubleshooting of IP network for vehicle controls.</li>
-      <li>Mechanical design of antenna guard in SolidWorks: DFM for O-ring grooves, FEA, generation of machining drawings.</li>
-      <li>Preliminary mechanical and electrical design of RTK base station.</li>
-    </ul>
-  </div>
-
-  <div class="experience">
-    <div class="exp-header">
-      <h3>Undergraduate Researcher — Temasek Laboratories @ NUS</h3>
-      <div class="exp-date">Summer 2026</div>
-    </div>
-    <div class="project-org">Fluid Dynamics and Combustion Domain · Singapore · NDA</div>
-    <ul class="exp-bullets">
-      <li>Electromechanical and structural design for propulsion system with thrust vector control.</li>
-      <li>Research on bipropellant combustor.</li>
-    
-    </ul>
-  </div>
-
-  <div class="experience">
-    <div class="exp-header">
-      <h3>Technical Executive — Singapore Polytechnic</h3>
-      <div class="exp-date">Apr 2023 – Jun 2023</div>
-    </div>
-    <ul class="exp-bullets">
-      <li>Managed propulsion development lab. Developed 4-week knowledge transfer curriculum for project handover.</li>
-      <li>Mentored 2 students.</li>
-    </ul>
-  </div>
-
-  <div class="experience">
-    <div class="exp-header">
-      <h3>Volunteer Junior Propulsion Engineer — Equatorial Space Systems</h3>
-      <div class="exp-date">Jun 2021 – Aug 2021</div>
-    </div>
-    <ul class="exp-bullets">
-      <li>Fluid systems, structures, and layout design for chilled nitrous fill system on 2.5kN sub-scale hybrid rocket engine (defence customer). Tools: Inventor.</li>
-    </ul>
-  </div>
-
-  <div class="experience">
-    <div class="exp-header">
-      <h3>3rd Sergeant Automotive Technician — Singapore Armed Forces</h3>
-      <div class="exp-date">Dec 2023 – May 2025</div>
-    </div>
-    <ul class="exp-bullets">
-      <li>Led section of 4 in daily maintenance. Serviced MAN TGA/TGS, Ford Everest OUV per OEM schedules. Documentation per ISO 9002/14002.</li>
-    </ul>
-  </div>
-
-</section>
-
-<!-- ORGANISATIONS -->
-<section>
-  <h2>Student Organisations</h2>
-  <div class="experience">
-    <div class="exp-header">
-      <h3>Electrical Engineer — Bumblebee Autonomous Systems NUS</h3>
-      <div class="exp-date">Apr 2026 – Present</div>
-    </div>
-    <div class="project-org">I²C Electrical Subteam · Robosub · RobotX</div>
-    <ul class="exp-bullets">
-      <li>Electrical systems for student-designed AUV and ASV competition platforms.</li>
-      <li>ASV battery hull V7: power management board repackaged to fit the heatsink plate, XT90s replaced with M5 terminals, 8 AWG harness rerouted, Anderson SBS pack-to-hull interface. <a href="battery-hull-v7-walkthrough.html" target="_blank">3D walkthrough →</a></li>
-    </ul>
-  </div>
-</section>
-
-<!-- SKILLS -->
-<section id="skills">
-  <h2>Skills</h2>
-  <div class="skills-grid">
-    <div class="skill-category">
-      <h4>RF & Communications</h4>
-      <p>Antenna design & characterisation · Subsea RF systems · Impedance matching · Link budget analysis · FSK · BPSK/QPSK · CDMA/TDMA · SDR · Spectrum analysis · GNSS · RF front-end hardware · KiCad impedance-controlled PCB · GNU Radio · LTspice</p>
-    </div>
-    <div class="skill-category">
-      <h4>FPGA & Digital Design</h4>
-      <p>Verilog · Vivado HLS · FIR filter implementation · FFT IP core integration · Spectrum analyser · Digital baseband · Altium Designer · KiCad</p>
-    </div>
-    <div class="skill-category">
-      <h4>Propulsion & Mechanical</h4>
-      <p>Liquid rocket engine design · Injector design (impinging, pintle) · Pressure feed systems · Regenerative cooling · Hotfire test infrastructure · SolidWorks · CATIA · Inventor · GD&T · DFM · FEA · Machining drawings</p>
-    </div>
-    <div class="skill-category">
-      <h4>Embedded & Software</h4>
-      <p>Arduino · ESP32 · C/C++ · Python · Linux · Embedded firmware · State machines · DAQ systems · IP networking · ROS2 (developing) · Git</p>
-    </div>
-  </div>
-</section>
-
-<!-- EDUCATION -->
-<section>
-  <h2>Education</h2>
-  <div class="experience">
-    <div class="exp-header">
-      <h3>Bachelor of Electrical Engineering — National University of Singapore</h3>
-      <div class="exp-date">Aug 2025 – May 2029</div>
-    </div>
-    <p style="font-size:13px; margin-top:4px;">Year 2 · Singapore</p>
-  </div>
-  <div class="experience">
-    <div class="exp-header">
-      <h3>Diploma in Aeronautical Engineering — Singapore Polytechnic</h3>
-      <div class="exp-date">Mar 2020 – Mar 2023</div>
-    </div>
-    <p style="font-size:13px; margin-top:4px;">Cumulative GPA: 3.75 / 4.0 · FYP Grade: Distinction · Silver Award, SP Engineering Show 2023</p>
-  </div>
-</section>
-
-<!-- CREDENTIALS -->
-<section id="credentials">
-  <h2>Licences & Awards</h2>
-  <div class="credentials">
-    <div class="credential">
-      <div class="cred-title">Amateur Radio — Singapore</div>
-      <div class="cred-detail">9V1WP · General (Class B)</div>
-    </div>
-    <div class="credential">
-      <div class="cred-title">FCC Amateur Radio — USA</div>
-      <div class="cred-detail">KF0MBH · General</div>
-    </div>
-    <div class="credential">
-      <div class="cred-title">Distinction — Intl. Space Challenge 2023</div>
-      <div class="cred-detail">LiDAR satellite mission proposal · Space Faculty SG</div>
-    </div>
-  </div>
-</section>
-
-<footer>
-  <div>Sai Wai Phyo · Last updated Nov 2026</div>
-  <div>Built with HTML. No frameworks were harmed.</div>
-</footer>
-
+</div>
 </body>
 </html>

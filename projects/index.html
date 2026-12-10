@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Projects · 9V1WP</title>
+<meta name="description" content="Projects from 9V1WP: high-altitude balloon avionics, liquid rocket engines, FPGA signal processing and more.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jost:ital,wght@0,400;0,500;0,700;0,800;1,400&display=swap">
+<link rel="stylesheet" href="../retro.css">
+</head>
+<body class="c-p">
+
+<div class="page">
+
+<header class="head">
+  <h1>9V1WP</h1>
+  <p class="sub">Things I have designed, built, flown and hotfired</p>
+</header>
+
+<nav class="tabs" aria-label="Site">
+  <a href="../">Home</a>
+  <a href="./" aria-current="page">Projects</a>
+  <a href="../blog/">Blog</a>
+  <a href="../resume/">Resume</a>
+</nav>
+
+<div class="ticker" aria-hidden="true"><span>*** NEW: two BEAR flight write-ups are up in the Blog *** Liquid engine V3 is regeneratively cooled *** Thanks for visiting! ***</span></div>
+
+<main class="card">
+  <h2 class="tab">Projects</h2>
+  <div class="panel">
+    <p class="lede"><b>Liquid rocket engines, balloon avionics</b> and RF boards, from first sketch to flight.</p>
+    <div class="sheet">
+
+    <h2>BEAR: balloon payload avionics<span class="new">NEW!</span></h2>
+    <div class="entry">
+      <div class="entry-head">
+        <h3>Balloon Experiments with Amateur Radio (BEAR)</h3>
+        <span class="when">Aug 2024 – Present</span>
+      </div>
+      <div class="where">SARTS · NUS STAR Centre · Personal</div>
+      <p>Multi-flight high-altitude balloon programme with entirely self-designed and self-built avionics hardware. Three distinct missions flown to date, each with different RF and systems objectives.</p>
+      <ul class="specs">
+        <li>BEAR-11: 7,966 m altitude · RTTY/FSK @ 432.600 MHz</li>
+        <li>BEAR-12: WSPR on 20 m amateur band · super pressure balloon</li>
+        <li>BEAR-13: Live video from stratosphere @ 1.28 GHz</li>
+      </ul>
+      <p><b>BEAR-13 (Live Video):</b> Custom 4-layer impedance-controlled PCB designed in KiCad with CPW calculator for GNSS RF frontend bandpass filter. ESP32-based state machine handling RF transceiver operation, battery heater control, and altitude-triggered nichrome wire payload cutter. Link budget validated using RF power meter and calibrated attenuators prior to flight. FM carrier modulated by AFSK audio tones from ESP32 DAC @ 144.390 MHz. Independently credited on NUS ECE Department official news page.</p>
+      <ul class="tags">
+        <li class="hot">Flown Hardware</li><li>KiCad 4-layer PCB</li><li>RF Link Budget</li><li>ESP32 Firmware</li><li>FSK/AFSK</li><li>GNSS</li><li>1.28GHz Video TX</li><li>WSPR</li><li>Impedance Matching</li>
+      </ul>
+      <div class="links">
+        Write-ups: <a href="../blog/rf-001-bear13-comms-board/">RF-001 BEAR-13 comms board</a> · <a href="../blog/pwr-001-bear14-urex-pdb/">PWR-001 BEAR-14 power board</a><br>
+        Hardware: <a href="https://github.com/RandomAerospace/COMMS-BOARD">github.com/RandomAerospace/COMMS-BOARD</a><br>
+        Firmware: <a href="https://github.com/RandomAerospace/BEAR13_FIRMWARE">github.com/RandomAerospace/BEAR13_FIRMWARE</a>
+      </div>
+    </div>
+
+    <h2>Liquid rocket engines</h2>
+    <div class="entry">
+      <div class="entry-head">
+        <h3>Liquid Propulsion Development: Multiple Engine Variants</h3>
+        <span class="when">Sep 2022 – Present</span>
+      </div>
+      <div class="where">Singapore Polytechnic · Volunteer Technical Lead · Self-directed</div>
+      <p>Self-taught design, fabrication, and hotfire testing of multiple liquid rocket engine variants. Believed to be the only student in Singapore to have independently designed and hotfired liquid engines from scratch. All engines self-funded; all designs originated from first principles rather than copied reference designs.</p>
+      <ul class="specs">
+        <li>V1: 550N · 650psi · N₂O/EtOH · Impinging injector</li>
+        <li>V2: 540N · 400psi · N₂O/IPA · Pintle injector · Design-to-hotfire: 6 months</li>
+        <li>V3: 600N · Regeneratively cooled · AlSi10Mg additive manufactured chamber</li>
+      </ul>
+      <p>Full test infrastructure designed and built from scratch: pressure feed system (1200psi, 0.3kg/s N₂O), custom DAQ system (432Hz pressure / 10Hz load cell, Python/Linux), torch ignitor, structural test stand. Mentored 12 students across the programme.</p>
+      <ul class="tags">
+        <li class="hot">Hotfire Validated</li><li>Pintle Injector</li><li>Regen Cooling</li><li>Pressure Feed System</li><li>Custom DAQ</li><li>CATIA</li><li>SolidWorks</li><li>Additive Manufacturing</li><li>GD&amp;T</li>
+      </ul>
+    </div>
+
+    <h2>FPGA spectrum analyser</h2>
+    <div class="entry">
+      <div class="entry-head">
+        <h3>FPGA-Based Spectrum Analyser</h3>
+        <span class="when">Mar 2026 – Apr 2026</span>
+      </div>
+      <div class="where">EE2026 · NUS</div>
+      <p>Band-pass, low-pass, and high-pass digital FIR filters designed and simulated in GNU Radio, then implemented sequentially in Verilog on FPGA. FFT core generated using CMU's SPIRAL FFT Core Generator, configured for target transform size, data bit-width, and LUT/DSP resource constraints.</p>
+      <ul class="tags">
+        <li class="hot">Implemented on Silicon</li><li>Verilog</li><li>GNU Radio</li><li>FIR Filters</li><li>FFT IP Core</li><li>FPGA</li>
+      </ul>
+    </div>
+
+    <h2>More stuff to click</h2>
+    <div class="cols">
+      <div class="box">
+        <h4>ASV battery hull V7</h4>
+        <p>Bumblebee ASV power management board repackaged to fit the heatsink plate, with an 8 AWG harness and Anderson pack-to-hull interface. <a href="../battery-hull-v7-walkthrough.html">3D walkthrough →</a></p>
+      </div>
+      <div class="box">
+        <h4>ARMv7E-M Workbench</h4>
+        <p>Interactive Cortex-M4 assembly course and emulator for NUS EE2028, with step-by-step tracing. <a href="../ee2028/">Open it →</a> · <a href="../ee2028/stm32/">STM32 board lab →</a></p>
+      </div>
+    </div>
+    </div>
+  </div>
+</main>
+
+<hr class="rainbow">
+<div class="construct"><span>This site is always under construction. Pardon the dust!</span></div>
+<div class="badges" aria-hidden="true">
+  <span class="b88 b1">HAND CODED<br>HTML+CSS</span>
+  <span class="b88 b2">NO JAVA<br>SCRIPT!</span>
+  <span class="b88 b3">9V1WP<br>QRV</span>
+  <span class="b88 b4">BEST AT<br>800 x 600</span>
+</div>
+<p class="foot">
+  [ <a href="../">Home</a> | <a href="./">Projects</a> | <a href="../blog/">Blog</a> | <a href="../resume/">Resume</a> ]<br>
+  Last updated December 10, 2026 &middot; &copy; 2026 9V1WP &middot; <a href="https://github.com/RandomAerospace/saiwaiphyo.github.io">view source</a>
+</p>
+
+</div>
+</body>
+</html>
