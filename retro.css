@@ -69,7 +69,7 @@ h1 {
   text-wrap: balance;
 }
 .sub { margin: 8px 0 0; font: italic 18px/1.35 var(--tab); color: #ccccff; }
-.contact { margin: 8px 0 0; font: 14px/1.7 var(--mono); }
+.contact { margin: 8px 0 0; font: 15px/1.7 var(--sans); }
 
 /* ---------- tab nav ---------- */
 .tabs { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px 12px; margin: 16px 0 14px; }
@@ -107,7 +107,7 @@ h1 {
   background: var(--c); color: #000;
   box-shadow: 10px 10px 0 var(--shadow);
 }
-.panel > .lede { margin: 0 0 16px; font: 500 17px/1.45 var(--tab); }
+.panel > .lede { margin: 0 0 16px; font: 16px/1.5 var(--sans); }
 
 /* white sheet inside the panel */
 .sheet {
@@ -135,7 +135,7 @@ p { margin: 0 0 14px; }
 mark { background: var(--hl); padding: 0 2px; }
 .new {
   display: inline-block; margin-left: 8px; padding: 2px 4px;
-  font: bold 11px/1 var(--sans); color: var(--yellow); background: #f00;
+  font: 700 11px/1 var(--tab); color: var(--yellow); background: #f00;
   vertical-align: 3px; letter-spacing: 0; animation: blink 1s steps(1) infinite;
 }
 @keyframes blink { 50% { visibility: hidden; } }
@@ -158,7 +158,7 @@ mark { background: var(--hl); padding: 0 2px; }
 
 .entry .tags, .tags { display: flex; flex-wrap: wrap; gap: 4px; margin: 8px 0 0; padding: 0; list-style: none; }
 .tags li {
-  padding: 0 6px; font: 12px/1.7 var(--sans); background: var(--silver);
+  padding: 0 6px; font: 600 12px/1.7 var(--tab); background: var(--silver);
   border: 1px solid; border-color: var(--hi) var(--lo) var(--lo) var(--hi);
 }
 .tags li.hot { background: var(--yellow); font-weight: bold; }
@@ -170,7 +170,7 @@ mark { background: var(--hl); padding: 0 2px; }
 .stats span { display: block; font: 500 13px/1.35 var(--tab); }
 
 table.grid { width: 100%; border-collapse: separate; border-spacing: 2px; border: 2px outset var(--silver); font-size: 15px; }
-table.grid th { background: var(--navy); color: #fff; font: bold 13px var(--sans); text-align: left; padding: 4px 8px; }
+table.grid th { background: var(--navy); color: #fff; font: 700 12px/1.4 var(--tab); letter-spacing: .1em; text-transform: uppercase; text-align: left; padding: 5px 8px; }
 table.grid td { background: #f4f4f4; border: 1px inset var(--silver); padding: 6px 8px; vertical-align: top; }
 table.grid td.n { font-family: var(--mono); white-space: nowrap; }
 .badge { display: inline-block; padding: 0 6px; font: 700 12px/1.6 var(--tab); background: #008000; color: #fff; }

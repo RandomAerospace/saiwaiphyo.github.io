@@ -133,7 +133,7 @@ main.wrap {
   font: 600 13px/1.4 var(--tab); letter-spacing: .04em;
 }
 .sheet-index a:hover { background: var(--yellow); }
-.tags { margin-top: 14px; display: flex; flex-wrap: wrap; gap: 5px; font: 12px var(--sans); }
+.tags { margin-top: 14px; display: flex; flex-wrap: wrap; gap: 5px; font: 600 12px var(--tab); }
 .tags a, .tags span {
   padding: 1px 7px; text-decoration: none; color: #000; background: var(--silver);
   border: 1px solid; border-color: var(--hi) var(--lo) var(--lo) var(--hi);
@@ -151,7 +151,7 @@ main.wrap {
 .prose p { margin: 0 0 18px; }
 .prose ul, .prose ol { margin: 0 0 18px; padding-left: 26px; }
 .prose li { margin-bottom: 6px; }
-.lede { font: 500 19px/1.55 var(--tab); color: var(--body2); }
+.lede { font: 18px/1.6 var(--sans); color: var(--body2); }
 .prose h2 {
   display: flex; gap: 12px; align-items: center; width: fit-content; max-width: 100%;
   margin: 52px 0 18px; padding: 8px 16px 7px 8px;
@@ -216,7 +216,7 @@ sup.sn-ref a { color: var(--accent); text-decoration: none; }
 .tbl .cap { font-size: 14px; color: var(--body2); margin-bottom: 8px; }
 .tbl .scroll { overflow-x: auto; border: 2px outset var(--silver); }
 .tbl table { border-collapse: separate; border-spacing: 2px; width: 100%; font-size: 15px; line-height: 1.45; }
-.tbl th { background: var(--navy); color: #fff; font: bold 12px/1.3 var(--sans); letter-spacing: .04em; text-align: left; padding: 6px 8px; vertical-align: bottom; }
+.tbl th { background: var(--navy); color: #fff; font: 700 12px/1.3 var(--tab); letter-spacing: .1em; text-transform: uppercase; text-align: left; padding: 6px 8px; vertical-align: bottom; }
 .tbl td { padding: 6px 8px; background: var(--fill); border: 1px inset var(--silver); vertical-align: top; }
 .tbl td.m, .tbl th.m { font-family: var(--mono); font-size: 14px; }
 .tbl td.r, .tbl th.r { text-align: right; white-space: nowrap; }
