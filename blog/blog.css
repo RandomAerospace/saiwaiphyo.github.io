@@ -3,7 +3,7 @@
    IDEA    a mid-90s catalogue page: white caps tabs over a cornflower panel, holding a white sheet
    PICTURE the drawing-sheet title block becomes a beveled spec card; sections are Jost caps tabs
    COLOUR  starfield #000018, cornflower #6b8fc4 panel, navy #000080 labels, red #cc0000 notes, yellow highlights
-   TYPE    Oswald for titles, Jost caps for tabs and labels, Arial body, Courier New for data */
+   TYPE    Oswald only for the site name; Jost for every heading, tab and label; Arial body; Courier New for data */
 :root {
   --space: #000018;
   --c: #6b8fc4;             /* Blog panel colour */
@@ -111,7 +111,7 @@ main.wrap {
 .title-block { border: 2px solid #000; box-shadow: 6px 6px 0 #000; background: var(--paper); }
 .title-block .head { padding: 20px 20px 18px; border-bottom: 2px solid #000; }
 .title-block h1 {
-  margin: 0; font: 700 clamp(28px, 4.4vw, 42px)/1.1 var(--head);
+  margin: 0; font: 800 clamp(26px, 4vw, 38px)/1.15 var(--tab);
   color: var(--navy); letter-spacing: .01em; text-wrap: balance;
 }
 .title-block .sub { margin: 12px 0 0; color: var(--body2); font: italic 500 18px/1.5 var(--tab); }
@@ -120,7 +120,7 @@ main.wrap {
 .tb-cells > div { padding: 6px 10px; background: var(--silver); border: 2px solid; border-color: var(--hi) var(--lo) var(--lo) var(--hi); }
 .tb-cells dt { font: 700 11px/1.4 var(--tab); letter-spacing: .12em; color: var(--navy); }
 .tb-cells dd { margin: 0; font: bold 15px/1.4 var(--mono); }
-.badge { display: inline-block; padding: 1px 6px; font: bold 12px/1.5 var(--sans); letter-spacing: .04em; }
+.badge { display: inline-block; padding: 1px 6px; font: 700 12px/1.5 var(--tab); letter-spacing: .04em; }
 .badge.solid { background: #008000; color: #fff; }
 .badge.red { background: #f00; color: var(--yellow); }
 .badge.plain { background: var(--silver); color: #000; border: 1px solid; border-color: var(--hi) var(--lo) var(--lo) var(--hi); }
@@ -142,7 +142,7 @@ main.wrap {
 /* key figures: shadowed boxes like the resume stats */
 .keyfigs { margin: 28px 0 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 12px; }
 .keyfigs > div { padding: 10px 12px; background: #fff; border: 2px solid #000; box-shadow: 4px 4px 0 #000; text-align: center; }
-.keyfigs .v { font: 700 26px/1.2 var(--head); color: var(--accent); }
+.keyfigs .v { font: 800 24px/1.25 var(--tab); color: var(--accent); }
 .keyfigs .k { font: 600 11px/1.35 var(--tab); letter-spacing: .08em; color: var(--body2); }
 
 /* ---- prose and sidenotes ---- */
@@ -161,7 +161,7 @@ main.wrap {
   scroll-margin-top: 16px;
 }
 .prose h2 .no { flex: none; min-width: 1.8em; padding: 3px 6px; text-align: center; background: #000; color: var(--yellow); font: bold 15px/1 var(--mono); letter-spacing: 0; }
-.prose h3 { margin: 30px 0 10px; font: bold 20px/1.35 var(--serif); color: var(--navy); }
+.prose h3 { margin: 30px 0 10px; font: 700 20px/1.35 var(--tab); color: var(--navy); }
 .prose h3 .no { font: bold 15px var(--mono); color: var(--accent); margin-right: 10px; }
 
 .note-row { display: grid; grid-template-columns: minmax(0, 1fr) var(--note-w); column-gap: var(--note-gap); align-items: start; margin-bottom: 18px; }
@@ -249,7 +249,7 @@ sup.sn-ref a { color: var(--accent); text-decoration: none; }
 .provenance .lbl {
   display: block; padding: 3px 8px; color: #fff;
   background: linear-gradient(90deg, var(--navy), #1084d0);
-  font: bold 13px/1.4 var(--sans); letter-spacing: .04em;
+  font: 700 13px/1.4 var(--tab); letter-spacing: .1em;
 }
 .provenance p { margin: 0; padding: 10px 14px 12px; }
 
