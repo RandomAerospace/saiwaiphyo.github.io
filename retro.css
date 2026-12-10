@@ -3,7 +3,7 @@
    IDEA    a 1996 computer-catalogue page (white caps tabs over coloured panels) on a starfield
    PICTURE each page is one big catalogue panel holding a white sheet of content
    COLOUR  deep space #000018, yellow title with red shadow; page colours olive, rose, cornflower
-   TYPE    Oswald only for the site name; Jost for every heading, tab and label; Arial body; Courier New for data
+   TYPE    Jost for the site name and every heading, tab and label; Arial body; Courier New for data
    Tweak the variables below to restyle every page at once.
    Pages load Jost and Oswald from Google Fonts; the fallbacks are Futura and Arial Narrow. */
 
@@ -63,8 +63,8 @@ img { max-width: 100%; height: auto; }
 .head { text-align: center; margin: 6px 0 14px; }
 h1 {
   margin: 4px 0 0;
-  font: 700 clamp(32px, 6vw, 50px)/1.02 var(--head);
-  color: var(--yellow); text-transform: uppercase; letter-spacing: .02em;
+  font: 800 clamp(36px, 7vw, 58px)/1.02 var(--tab);
+  color: var(--yellow); text-transform: uppercase; letter-spacing: .06em;
   text-shadow: 3px 3px 0 var(--red), 5px 5px 0 #000;
   text-wrap: balance;
 }
