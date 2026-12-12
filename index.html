@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>9V1WP</title>
-<meta name="claude:search" content="A 1990s-style personal home page for an engineering student and amateur radio operator, callsign 9V1WP. A starfield background, a scrolling marquee, a tiled wall of animated 88x31 GIF buttons and two catalogue-style bars, white caps tabs over coloured drop-shadowed panels in the manner of a mid-90s computer maker homepage, lead to Projects and the Resume. Like a hand-coded GeoCities homepage, in plain HTML and CSS.">
+<meta name="claude:search" content="A 1990s-style personal home page for an engineering student and amateur radio operator, callsign 9V1WP. A starfield background, a scrolling marquee, a tiled wall of animated 88x31 GIF buttons and three catalogue-style bars (Projects, Resume and a visitor counter), white caps tabs over coloured drop-shadowed panels in the manner of a mid-90s computer maker homepage, lead to Projects and the Resume. Like a hand-coded GeoCities homepage, in plain HTML and CSS.">
 <meta name="description" content="9V1WP: rockets, radios and balloons. Projects, build logs and resume.">
 <link rel="canonical" href="https://9v1wp.com/">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -116,6 +116,15 @@ h1{
 .wall img{width:176px;height:62px;image-rendering:pixelated;display:block}
 .wall a:hover img{filter:brightness(1.25)}
 .wall a:focus-visible{outline-offset:-3px}
+/* visitor stats: a third catalogue bar under the GIF wall */
+.c-s{--c:#7b7bd0}
+.stats{margin:34px 10px 8px 0}
+.counter{display:flex;flex-wrap:wrap;align-items:center;gap:10px}
+.counter .lcd{display:inline-block;line-height:0;background:#000;padding:5px;border:3px inset var(--silver)}
+.counter .lcd img{height:28px;width:auto;display:block}
+.statlist{list-style:none;padding:10px 12px}
+.statlist li{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.statlist b{font-family:"Courier New",Courier,monospace}
 .foot{text-align:center;font-size:13px;color:#aab;margin:6px 0 0;line-height:1.6}
 .blink{animation:blink 1s steps(1) infinite}
 @keyframes blink{50%{visibility:hidden}}
@@ -252,6 +261,31 @@ h1{
   <span><img src="gifs/bestviewed.gif" width="88" height="31" alt="Best at 800x600"></span>
   <span><img src="gifs/construction.gif" width="88" height="31" alt="Building..."></span>
 </div>
+
+<section class="card c-s stats" aria-labelledby="t-stats">
+  <h2 class="tab" id="t-stats"><a href="https://hits.sh/9v1wp.com/">Visitor Stats</a></h2>
+  <div class="panel">
+    <div class="art"><svg viewBox="0 0 16 16" shape-rendering="crispEdges" aria-hidden="true">
+        <rect x="1" y="1" width="14" height="14" fill="#c0c0c0"/>
+        <rect x="1" y="1" width="14" height="1" fill="#fff"/>
+        <rect x="1" y="1" width="1" height="14" fill="#fff"/>
+        <rect x="14" y="2" width="1" height="13" fill="#808080"/>
+        <rect x="2" y="14" width="13" height="1" fill="#808080"/>
+        <rect x="3" y="3" width="10" height="10" fill="#000"/>
+        <rect x="4" y="10" width="2" height="2" fill="#0f0"/>
+        <rect x="7" y="7" width="2" height="5" fill="#0f0"/>
+        <rect x="10" y="4" width="2" height="8" fill="#ff0"/>
+      </svg></div>
+    <p class="lede counter"><b>You are visitor number</b>
+      <span class="lcd"><img src="https://hits.sh/9v1wp.com.svg?style=for-the-badge&amp;label=visitors&amp;color=000000&amp;labelColor=000080" alt="Visitor counter" height="28" loading="lazy"></span></p>
+    <ul class="news statlist">
+      <li><span>Counting since</span><b>December 2026</b></li>
+      <li><span>What counts</span><b>every page load</b></li>
+      <li><span>Hit counter by</span><b><a href="https://hits.sh/">hits.sh</a></b></li>
+    </ul>
+    <p class="small">Click <a href="https://hits.sh/9v1wp.com/">Visitor Stats</a> for the daily graph. Thanks for stopping by!</p>
+  </div>
+</section>
 
 <p class="foot">
   Last updated December 10, 2026 &middot; Singapore<br>
