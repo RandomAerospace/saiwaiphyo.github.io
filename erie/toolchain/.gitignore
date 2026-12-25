@@ -1,0 +1,5 @@
+model/
+build/
+voice.wav
+erie-short.mp4
+__pycache__/
