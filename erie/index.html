@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Erie: ship-girl explainer toolchain · 9V1WP</title>
+<meta name="description" content="A small Python toolchain that turns a script into a whispered, animated ship-girl explainer video on your own PC.">
+<link rel="canonical" href="https://9v1wp.com/erie/">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jost:ital,wght@0,400;0,500;0,700;0,800;1,400&display=swap">
+<link rel="stylesheet" href="../retro.css">
+<style>
+.demo { display: block; width: 100%; max-width: 340px; height: auto; aspect-ratio: 9/16; margin: 0 auto 8px; background: #000; border: 3px inset var(--silver); }
+.cap { text-align: center; font-size: 14px; }
+.cmd { margin: 8px 0 14px; padding: 8px 12px; overflow-x: auto; font: 14px/1.6 var(--mono); background: #000; color: #0f0; border: 3px inset var(--silver); }
+</style>
+</head>
+<body class="c-b">
+
+<div class="page">
+
+<header class="head">
+  <h1>9V1WP</h1>
+  <p class="sub">A ship-girl who whispers defense papers</p>
+</header>
+
+<nav class="tabs" aria-label="Site">
+  <a href="../">Home</a>
+  <a href="../projects/">Projects</a>
+  <a href="../blog/">Blog</a>
+  <a href="../resume/">Resume</a>
+</nav>
+
+<main class="card">
+  <h2 class="tab">Erie</h2>
+  <div class="panel">
+    <p class="lede"><b>Script in, animated short out.</b> A small Python toolchain that runs on an ordinary PC.</p>
+    <div class="sheet">
+
+    <h2>Watch</h2>
+    <video class="demo" controls playsinline preload="none" poster="poster.jpg" width="720" height="1280" aria-label="Erie explains missile defense, 58 seconds, with captions">
+      <source src="erie-missile-defense.mp4" type="video/mp4">
+      <a href="erie-missile-defense.mp4">Download the video</a>
+    </video>
+    <p class="cap muted">Missile defense in 58 seconds. Whispered, so headphones help. Captions are in the picture.</p>
+
+    <h2>How it works</h2>
+    <ol>
+      <li><b>Voice.</b> Kokoro, a small open text-to-speech model, reads the script in a whispery voice.</li>
+      <li><b>Lip-sync.</b> The loudness of the voice picks one of three mouth drawings.</li>
+      <li><b>Movement.</b> The still picture is warped a little on every frame, so she breathes and sways. Blinks and the wink are painted on in code.</li>
+      <li><b>Diagrams, captions and sound.</b> Python draws the cards and captions, and makes the sea, music and chimes from scratch.</li>
+      <li><b>Video.</b> The frames are rendered in parallel, then FFmpeg joins them with the sound.</li>
+    </ol>
+
+    <h2>Get the toolchain</h2>
+    <p>Install <a href="https://docs.astral.sh/uv/">uv</a>, then run:</p>
+    <pre class="cmd" tabindex="0">git clone https://github.com/RandomAerospace/saiwaiphyo.github.io
+cd saiwaiphyo.github.io/erie/toolchain
+uv run build.py</pre>
+    <p>The first run downloads the voice model, about 340 MB.</p>
+    <div class="links">
+      Everything: <a href="https://github.com/RandomAerospace/saiwaiphyo.github.io/tree/main/erie/toolchain">erie/toolchain on GitHub</a><br>
+      Scripts: <a href="toolchain/build.py">build.py</a> · <a href="toolchain/tts.py">tts.py</a> · <a href="toolchain/render.py">render.py</a>
+    </div>
+
+    <h2>Credits</h2>
+    <p>Facts from Solo Hermelin's <i>Anti-Ballistic Missiles I</i>. Erie is an original character inspired by USS Lake Erie. Her art was generated with Canva, her voice is synthetic, and the code was written with Claude.</p>
+    </div>
+  </div>
+</main>
+
+<hr class="rainbow">
+<p class="foot">
+  [ <a href="../">Home</a> | <a href="../projects/">Projects</a> | <a href="../blog/">Blog</a> | <a href="../resume/">Resume</a> ]<br>
+  Last updated December 25, 2026 &middot; &copy; 2026 9V1WP &middot; <a href="https://github.com/RandomAerospace/saiwaiphyo.github.io">view source</a>
+</p>
+
+</div>
+</body>
+</html>
