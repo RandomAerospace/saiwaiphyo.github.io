@@ -34,18 +34,25 @@ async function get(url) {
   const ctl = new AbortController();
   const timer = setTimeout(() => ctl.abort(), 8000);
   try {
-    return await fetch(url, { signal: ctl.signal });
+    return await fetch(url, { signal: ctl.signal, credentials: 'omit', referrerPolicy: 'no-referrer' });
   } finally {
     clearTimeout(timer);
   }
 }
+
+// Counters are public and the snapshot is remote: accept only whole, non-negative numbers.
+const isCount = (n) => Number.isSafeInteger(n) && n >= 0;
+const counts = (obj, okKey) => Object.fromEntries(
+  Object.entries(obj || {}).filter(([k, n]) => okKey(k) && isCount(n)));
 
 // Returns the counter's value; a counter nobody has hit yet is 0.
 async function counter(key, bump) {
   const r = await get(`${API}/${bump && LIVE ? 'hit' : 'get'}/${NS}/${key}`);
   if (r.status === 404) return 0;
   if (!r.ok) throw new Error(`${key}: HTTP ${r.status}`);
-  return (await r.json()).value;
+  const { value } = await r.json();
+  if (!isCount(value)) throw new Error(`${key}: bad value`);
+  return value;
 }
 
 async function lookUpCountry() {
@@ -158,9 +165,10 @@ async function start() {
     [counter('hits', true), counter(`day-${today}`, true), visit, snapshot]);
 
   if (snap.status === 'fulfilled') {
-    Object.assign(stats.countries, snap.value.countries);
-    Object.assign(stats.days, snap.value.days);
-    snapshotAt = new Date(snap.value.updated);
+    Object.assign(stats.countries, counts(snap.value.countries, (cc) => cc === 'xx' || CODES.includes(cc)));
+    Object.assign(stats.days, counts(snap.value.days, (d) => /^\d{4}-\d\d-\d\d$/.test(d)));
+    const at = new Date(snap.value.updated);
+    if (!Number.isNaN(at.getTime())) snapshotAt = at;
   }
   // Live values are newer than the snapshot.
   if (mine.status === 'fulfilled') stats.countries[mine.value[0]] = mine.value[1];
