@@ -1,7 +1,5 @@
 /* Visitor dashboard: a 2000s site-statistics control panel (Luna-blue title bars,
-   grey bevels, Verdana 11px) inside the landing page's third bar. The counter uses
-   Cadet Bitmap, drawn on a 16px grid: keep its size a multiple of 16px. */
-@font-face{font-family:"Cadet Bitmap";src:url(cadet-bitmap.woff2) format("woff2");font-display:block}
+   grey bevels, Verdana 11px) inside the landing page's third bar. */
 .vs{
   margin:26px -130px 0 0;background:#ece9d8;color:#000;font:12px/1.4 Verdana,Tahoma,Geneva,sans-serif;
   border:3px solid #0a3fc4;border-top:0;border-radius:8px 8px 0 0;box-shadow:4px 4px 0 rgba(0,0,0,.45)
@@ -31,7 +29,7 @@
 .vs-odo-box,.vs-you-box{text-align:center}
 .vs-odo-box{display:flex;flex-direction:column}
 .vs-odo-box>div{flex:1;display:grid;place-items:center;padding:12px 6px}
-#vs-odo{font:48px/1 "Cadet Bitmap",Tahoma,sans-serif;letter-spacing:3px;color:#5a5ad0;-webkit-font-smoothing:none}
+#vs-odo{font:bold 42px/1 Tahoma,Verdana,Geneva,sans-serif;letter-spacing:-1px;color:#0a5be0}
 #vs-you{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;min-height:82px;padding:8px;font-size:13px}
 
 /* 24x18 tiles, 16 per row */
