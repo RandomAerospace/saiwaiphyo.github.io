@@ -1,0 +1,92 @@
+/* Visitor dashboard: a 2000s site-statistics control panel (Luna-blue title bars,
+   grey bevels, Verdana 11px) inside the landing page's third bar. */
+.vs{
+  margin:26px -130px 0 0;background:#ece9d8;color:#000;font:12px/1.4 Verdana,Tahoma,Geneva,sans-serif;
+  border:3px solid #0a3fc4;border-top:0;border-radius:8px 8px 0 0;box-shadow:4px 4px 0 rgba(0,0,0,.45)
+}
+.vs h3,.vs h4,.vs p,.vs ul,.vs ol{margin:0;padding:0;list-style:none}
+.vs .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.vs-title{
+  display:flex;align-items:center;gap:4px;margin:0 -3px;padding:6px 6px 6px 10px;border-radius:7px 7px 0 0;color:#fff;
+  background:linear-gradient(#3f8cf3 0,#0a5be0 12%,#0855dd 55%,#0a63f0 88%,#0641b5 100%)
+}
+.vs-title h3{flex:1;font:bold 13px/1.4 "Trebuchet MS",Verdana,sans-serif;text-shadow:1px 1px 1px #0b2a73}
+.vs-title i{
+  width:20px;height:20px;border:1px solid #fff;border-radius:3px;font:bold 12px/17px Verdana,sans-serif;text-align:center;
+  background:linear-gradient(135deg,#7aa5f5,#2059d8)
+}
+.vs-title i:last-child{background:linear-gradient(135deg,#f0a08a,#c8330f)}
+.vs-body{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:10px;padding:10px}
+.vs-box{background:#fff;border:1px solid #7f9db9}
+.vs-box>h4{
+  display:flex;justify-content:space-between;gap:8px;padding:4px 8px;font:bold 11px/1.4 Verdana,sans-serif;color:#0b2a73;
+  background:linear-gradient(#fff,#c6d8f7);border-bottom:1px solid #7f9db9
+}
+.vs-box>h4 span{font-weight:normal}
+.wide{grid-column:1/-1}
+
+/* odometer and "you" */
+.vs-odo-box,.vs-you-box{text-align:center}
+.vs-odo-box{display:flex;flex-direction:column}
+.vs-odo-box>div{flex:1;display:grid;place-items:center;padding:12px 6px}
+#vs-odo{font:bold 42px/1 Tahoma,Verdana,Geneva,sans-serif;letter-spacing:-1px;color:#0a5be0}
+#vs-you{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;min-height:82px;padding:8px;font-size:13px}
+
+/* 24x18 tiles, 16 per row */
+.flag{
+  --z:1;display:inline-block;flex:none;width:calc(24px*var(--z));height:calc(18px*var(--z));vertical-align:middle;
+  background:url(flags.png) calc(-24px*var(--z)*var(--col,0)) calc(-18px*var(--z)*var(--row,0))/calc(384px*var(--z)) auto;
+  image-rendering:pixelated;outline:1px solid rgba(0,0,0,.45)
+}
+.flag.big{--z:2}
+.flag.unknown{background:#808080;color:#fff;font:bold calc(12px*var(--z))/calc(18px*var(--z)) Verdana,sans-serif;text-align:center}
+
+/* counters */
+.vs-kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.vs-kpis li{padding:6px 8px;background:linear-gradient(#fff,#dfe8f8);border:1px solid #7f9db9;font-size:11px}
+.vs-kpis b{display:block;font:bold 22px/1.2 "Trebuchet MS",Verdana,sans-serif;color:#0b2a73}
+
+/* top countries */
+.vs table{width:100%;border-collapse:collapse;font-size:12px}
+.vs th{padding:4px 6px;text-align:left;font-size:11px;background:#ece9d8;border:1px solid;border-color:#fff #aca899 #aca899 #fff}
+.vs td{padding:4px 6px;border-bottom:1px solid #dde5f2}
+.vs tbody tr:nth-child(even){background:#eef3fb}
+.vs tbody tr:hover{background:#ffffcc}
+.vs .n{text-align:right;width:1%;white-space:nowrap}
+.vs .who{position:relative;padding-left:37px;height:27px}
+.vs .who .flag{position:absolute;left:6px;top:4px}
+.vs .share{width:34%;white-space:nowrap}
+.vs .bar{display:inline-block;height:11px;margin-right:5px;vertical-align:-1px;min-width:2px;background:linear-gradient(#6f9df0,#1c4fc0)}
+
+/* hits per day */
+.vs-chart-box{display:flex;flex-direction:column}
+.vs-chart{flex:1;display:flex;flex-direction:column;padding:22px 10px 8px}
+#vs-days{display:flex;align-items:stretch;flex:1;min-height:150px;border-bottom:1px solid #444;
+  background:repeating-linear-gradient(#e3e8f0 0 1px,transparent 1px 25%)}
+#vs-days li{position:relative;flex:1;padding:0 1px;display:flex;align-items:flex-end}
+#vs-days li:hover{background:#ffffcc}
+#vs-days .col{position:relative;width:100%;background:linear-gradient(90deg,#6f9df0,#1c4fc0)}
+#vs-days .col b{position:absolute;bottom:100%;left:50%;transform:translateX(-50%);font-size:11px}
+.vs-axis{display:flex;justify-content:space-between;margin-top:4px;font-size:11px}
+.vs .wait{padding:16px 8px;color:#444;text-align:center}
+
+/* flag collection */
+#vs-wall{display:grid;grid-template-columns:repeat(auto-fill,minmax(88px,1fr));gap:1px;padding:6px}
+#vs-wall li{position:relative;display:flex;align-items:center;gap:5px;padding:4px;font-size:11px}
+#vs-wall li:hover{background:#ffffcc}
+#vs-wall .wait{grid-column:1/-1;justify-content:center}
+
+.vs-status{display:flex;flex-wrap:wrap;gap:2px;padding:2px;border-top:1px solid #aca899;font-size:11px}
+.vs-status span{padding:2px 8px;border:1px solid;border-color:#aca899 #fff #fff #aca899}
+.vs-status span:last-child{flex:1}
+.led{display:inline-block;width:9px;height:9px;margin-right:5px;border-radius:50%;background:#a00;border:1px solid #400}
+.led.on{background:#2d2;border-color:#060}
+
+.vs+.small{margin-right:-130px}
+
+@media (max-width:600px){
+  .vs{margin:0}
+  .vs+.small{margin-right:0}
+  .vs-body{grid-template-columns:minmax(0,1fr);padding:6px;gap:8px}
+  .vs-kpis{grid-template-columns:1fr 1fr;gap:6px}
+}

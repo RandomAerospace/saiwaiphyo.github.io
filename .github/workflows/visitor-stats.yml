@@ -1,0 +1,39 @@
+# Snapshots the visitor counters into visitors.json on the visitor-stats branch,
+# which the dashboard on the landing page reads. Keeps bot commits off main.
+name: Visitor stats
+
+on:
+  schedule:
+    - cron: "17 */3 * * *"
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: [visitors/snapshot.py, .github/workflows/visitor-stats.yml]
+
+permissions:
+  contents: write
+
+concurrency: visitor-stats
+
+jobs:
+  snapshot:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 visitors/snapshot.py "$RUNNER_TEMP/visitors.json"
+      - name: Commit to the visitor-stats branch
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          if [ -n "$(git ls-remote --heads origin visitor-stats)" ]; then
+            git fetch --depth=1 origin visitor-stats
+            git checkout -f -B visitor-stats FETCH_HEAD
+          else
+            git checkout --orphan visitor-stats
+            git rm -rfq .
+          fi
+          cp "$RUNNER_TEMP/visitors.json" visitors.json
+          git add visitors.json
+          git commit -m "Update visitor stats"
+          git push origin visitor-stats
