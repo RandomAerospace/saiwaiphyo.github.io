@@ -15,13 +15,13 @@ const CODES = 'ad ae af ag ai al am ao aq ar as at au aw ax az ba bb bd be bf bg
 const API = 'https://abacus.jasoncameron.dev';
 const NS = '9v1wp.com';
 const SNAPSHOT = 'https://raw.githubusercontent.com/RandomAerospace/saiwaiphyo.github.io/visitor-stats/visitors.json';
-const CARRIED_OVER = 70;      // hits on the old hits.sh counter when this one took over
+const CARRIED_OVER = 71;      // last hits.sh total, read 31 Dec 2026
 const DAYS = 14;
 const TOP = 10;
-const LAMPS = 8;              // lamps per column in the daily graph; matches visitors.css
 const LIVE = ['9v1wp.com', 'www.9v1wp.com'].includes(location.hostname); // previews only read
 
 const $ = (id) => document.getElementById(id);
+const fmt = (n) => n.toLocaleString('en-US');
 const dayKey = (back = 0) => new Date(Date.now() - back * 864e5).toISOString().slice(0, 10);
 const el = (tag, cls, text) => {
   const e = document.createElement(tag);
@@ -81,42 +81,52 @@ function flag(cc, big) {
 function drawCountries(countries) {
   const rows = Object.entries(countries).filter(([, n]) => n > 0)
     .sort((a, b) => b[1] - a[1] || nameOf(a[0]).localeCompare(nameOf(b[0])));
+  const total = rows.reduce((s, [, n]) => s + n, 0);
   const real = rows.filter(([cc]) => cc !== 'xx');
-  $('vs-visitors').textContent = rows.reduce((s, [, n]) => s + n, 0);
-  $('vs-nations').textContent = real.length;
+  $('vs-visitors').textContent = fmt(total);
+  $('vs-nations').textContent = fmt(real.length);
   if (!rows.length) return;
 
-  $('vs-top').replaceChildren(...rows.slice(0, TOP).map(([cc, n]) => {
-    const li = el('li');
-    li.append(flag(cc), el('span', 'name', nameOf(cc)), el('span', 'bit', n));
-    return li;
+  $('vs-top').replaceChildren(...rows.slice(0, TOP).map(([cc, n], i) => {
+    const tr = el('tr');
+    const who = el('td', 'who');
+    who.append(flag(cc), nameOf(cc));
+    const share = el('td', 'share');
+    const pct = (100 * n) / total;
+    const bar = el('span', 'bar');
+    bar.style.width = `${(60 * n) / rows[0][1]}%`;
+    share.append(bar, el('span', '', `${pct < 10 ? pct.toFixed(1) : Math.round(pct)}%`));
+    tr.append(el('td', 'n', i + 1), who, el('td', 'n', fmt(n)), share);
+    return tr;
   }));
   $('vs-wall').replaceChildren(...real.map(([cc, n]) => {
     const li = el('li');
-    li.title = `${nameOf(cc)}: ${n}`;
-    li.append(flag(cc), el('span', 'sr', `${nameOf(cc)} `), el('span', 'bit', n));
+    li.title = `${nameOf(cc)}: ${fmt(n)}`;
+    li.append(flag(cc), el('b', '', cc.toUpperCase()), el('span', '', fmt(n)), el('span', 'sr', ` ${nameOf(cc)}`));
     return li;
   }));
 }
 
-// Each day is a column of table lamps, lit in proportion to the busiest day.
 function drawDays(days) {
   const list = Array.from({ length: DAYS }, (_, i) => dayKey(DAYS - 1 - i)).map((d) => [d, days[d] || 0]);
   const max = Math.max(1, ...list.map(([, n]) => n));
+  const peak = list.findIndex(([, n]) => n === max);
   const label = (d) => new Date(`${d}T00:00Z`).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', timeZone: 'UTC' });
-  const text = ([d, n]) => `${label(d)}: ${n} hit${n === 1 ? '' : 's'}`;
-  const say = (day) => { $('vs-read').textContent = text(day); };
-  $('vs-days').replaceChildren(...list.map((day) => {
+  const say = ([d, n]) => { $('vs-read').textContent = `${label(d)}: ${fmt(n)} hit${n === 1 ? '' : 's'}`; };
+  $('vs-days').replaceChildren(...list.map((day, i) => {
     const li = el('li');
-    const lit = el('i');
-    lit.style.setProperty('--lit', Math.ceil((LAMPS * day[1]) / max));
-    li.append(lit, el('span', 'sr', text(day)));
+    const [d, n] = day;
+    const bar = el('span', 'col');
+    bar.style.height = `${(100 * n) / max}%`;
+    if (n && (i === peak || i === DAYS - 1)) bar.append(el('b', '', fmt(n)));
+    li.append(bar, el('span', 'sr', `${label(d)}: ${fmt(n)} hits`));
     li.addEventListener('pointerenter', () => say(day));
     li.addEventListener('click', () => say(day));
     return li;
   }));
   $('vs-days').onpointerleave = () => say(list[DAYS - 1]);
   say(list[DAYS - 1]);
+  $('vs-from').textContent = label(list[0][0]);
 }
 
 async function start() {
@@ -131,10 +141,7 @@ async function start() {
 
   const visit = (async () => {
     const cc = fresh || !seen.cc ? await lookUpCountry() : seen.cc;
-    $('vs-you').replaceChildren(flag(cc, true));
-    // The bitmap font is ASCII only, so drop accents.
-    const plain = nameOf(cc).normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/\u2019/g, "'");
-    $('vs-msg').textContent = cc === 'xx' ? 'Welcome, traveller from parts unknown' : `Welcome, ${plain}`;
+    $('vs-you').replaceChildren(flag(cc, true), el('b', '', cc === 'xx' ? 'Parts unknown' : nameOf(cc)));
     const n = await counter(`cc-${cc}`, fresh);
     if (LIVE && fresh) {
       try { localStorage.setItem('vs-seen', JSON.stringify({ day: today, cc })); } catch { /* storage off */ }
@@ -159,16 +166,20 @@ async function start() {
   if (mine.status === 'fulfilled') stats.countries[mine.value[0]] = mine.value[1];
   if (day.status === 'fulfilled') stats.days[today] = day.value;
 
-  const online = hits.status === 'fulfilled';
-  if (online) $('vs-hits').textContent = hits.value + CARRIED_OVER;
-  if (day.status === 'fulfilled') $('vs-today').textContent = day.value;
+  if (hits.status === 'fulfilled') {
+    $('vs-odo').textContent = hits.value + CARRIED_OVER;
+    $('vs-hits').textContent = fmt(hits.value + CARRIED_OVER);
+  }
+  if (day.status === 'fulfilled') $('vs-today').textContent = fmt(day.value);
   if (snapshotAt || mine.status === 'fulfilled') drawCountries(stats.countries);
   if (snapshotAt || day.status === 'fulfilled') drawDays(stats.days);
 
-  $('vs-state').textContent = online ? 'Online' : 'Offline';
+  const online = hits.status === 'fulfilled';
+  $('vs-led').className = online ? 'led on' : 'led';
+  $('vs-state').textContent = online ? 'Online' : 'Counter offline';
   $('vs-asof').textContent = snapshotAt
-    ? `World data as of ${snapshotAt.toISOString().slice(0, 16).replace('T', ' ')} UTC`
-    : 'World data not available yet: showing your country only';
+    ? `World data: ${snapshotAt.toISOString().slice(0, 16).replace('T', ' ')} UTC`
+    : 'World data: not available yet';
 }
 
 start();

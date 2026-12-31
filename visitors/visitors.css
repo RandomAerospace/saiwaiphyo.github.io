@@ -1,115 +1,94 @@
-/* Visitor dashboard, after 3D Pinball for Windows - Space Cadet on Windows XP:
-   Luna title bar and menu, a black client area with the table on the left and the
-   grey bevelled score frame on the right, periwinkle 1-bit numerals, table lamps.
-   All artwork here is original. Cadet Bitmap is drawn on a 16px grid: use it at
-   16px or 32px only, so its pixels stay square. */
+/* Visitor dashboard: a 2000s site-statistics control panel (Luna-blue title bars,
+   grey bevels, Verdana 11px) inside the landing page's third bar. The counter uses
+   Cadet Bitmap, drawn on a 16px grid: keep its size a multiple of 16px. */
 @font-face{font-family:"Cadet Bitmap";src:url(cadet-bitmap.woff2) format("woff2");font-display:block}
 .vs{
-  --score:#8484e6;
-  margin:26px -130px 0 0;border:3px solid #0a4fd8;border-top:0;border-radius:8px 8px 0 0;
-  box-shadow:4px 4px 0 rgba(0,0,0,.45);color:#d6d6e8;font:11px/1.4 Tahoma,Verdana,Geneva,sans-serif
+  margin:26px -130px 0 0;background:#ece9d8;color:#000;font:12px/1.4 Verdana,Tahoma,Geneva,sans-serif;
+  border:3px solid #0a3fc4;border-top:0;border-radius:8px 8px 0 0;box-shadow:4px 4px 0 rgba(0,0,0,.45)
 }
-.vs h3,.vs h4,.vs p,.vs ul,.vs ol,.vs dl,.vs dd{margin:0;padding:0;list-style:none}
+.vs h3,.vs h4,.vs p,.vs ul,.vs ol{margin:0;padding:0;list-style:none}
 .vs .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
-.bit{font:16px/20px "Cadet Bitmap",monospace;color:var(--score);letter-spacing:1px;-webkit-font-smoothing:none}
-
-/* title bar and menu */
 .vs-title{
-  display:flex;align-items:center;gap:6px;height:30px;margin:0 -3px;padding:0 5px 0 7px;border-radius:7px 7px 0 0;color:#fff;
-  background:linear-gradient(#0958d9 0,#3a93ff 4%,#2a84f8 9%,#0a5fe6 20%,#0554e0 50%,#0660f0 80%,#0668fb 90%,#0550d0 96%,#0040a8 100%)
+  display:flex;align-items:center;gap:4px;margin:0 -3px;padding:6px 6px 6px 10px;border-radius:7px 7px 0 0;color:#fff;
+  background:linear-gradient(#3f8cf3 0,#0a5be0 12%,#0855dd 55%,#0a63f0 88%,#0641b5 100%)
 }
-.vs-title h3{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font:bold 13px/1 "Trebuchet MS",Tahoma,sans-serif;text-shadow:1px 1px #0f1089}
-.ball{flex:none;width:15px;height:15px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff,#b8b8c4 35%,#4a4a58 75%,#111)}
-.btns{display:flex;gap:2px}
-.btns i{position:relative;width:21px;height:21px;border:1px solid #fff;border-radius:3px;
-  background:radial-gradient(circle at 90% 90%,#0054e9,#2263d5 55%,#4479e4 70%,#a3bbec 100%)}
-.btns .close{background:radial-gradient(circle at 90% 90%,#cc4600,#dc6527 55%,#cd7546 70%,#ffccb2 100%)}
-.btns i::before,.btns .close::after{content:"";position:absolute}
-.btns .min::before{left:4px;bottom:4px;width:8px;height:3px;background:#fff}
-.btns .max::before{inset:4px;border:1px solid #fff;border-top-width:3px}
-.btns .close::before,.btns .close::after{left:8px;top:3px;width:2px;height:13px;background:#fff;transform:rotate(45deg)}
-.btns .close::after{transform:rotate(-45deg)}
-.vs-menu{display:flex;gap:14px;padding:3px 8px 4px;background:#ece9d8;color:#000}
-
-/* client area */
-.vs-client{display:grid;grid-template-columns:minmax(0,1fr) 236px;gap:10px;padding:10px;background:#000}
-.vs h4{font:bold 11px/1.4 Tahoma,Verdana,sans-serif;color:#ffe52e}
-
-/* the table: navy field with cracks, between steel rails */
-.vs-table{
-  display:flex;flex-direction:column;gap:12px;padding:12px 12px 0;border:solid #6e6e76;border-width:8px 8px 0;
-  border-image:linear-gradient(90deg,#3c3c42,#a4a4ac 2%,#5a5a62 4%,#5a5a62 96%,#a4a4ac 98%,#3c3c42) 8;
-  box-shadow:inset 0 0 0 2px #c02028;
-  background:#10143c url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='200' fill='none' stroke='%232c5a6c' stroke-opacity='.55' stroke-width='1.5'%3E%3Cpath d='M0 40 30 52 44 30 78 46 96 20 130 34 150 0M78 46 88 88 60 120 72 160 40 200M88 88 130 96 150 70 190 82 220 40M130 96 142 140 120 170 150 200M142 140 184 150 220 190M60 120 20 112 0 140M44 30 40 0'/%3E%3C/svg%3E")
+.vs-title h3{flex:1;font:bold 13px/1.4 "Trebuchet MS",Verdana,sans-serif;text-shadow:1px 1px 1px #0b2a73}
+.vs-title i{
+  width:20px;height:20px;border:1px solid #fff;border-radius:3px;font:bold 12px/17px Verdana,sans-serif;text-align:center;
+  background:linear-gradient(135deg,#7aa5f5,#2059d8)
 }
-.vs-top{display:flex;align-items:center;justify-content:space-between;gap:12px}
-.hole{position:relative;flex:none;width:172px}
-.hole svg{display:block;width:100%}
-#vs-you{position:absolute;inset:0;display:grid;place-items:center}
-.chase.lit{animation:chase 1.6s steps(4) infinite}
-@keyframes chase{to{stroke-dashoffset:-4}}
-
-/* lamp graph: one 14px lamp per tile, 8 to a column */
-.lamps{width:196px}
-#vs-days{display:flex;height:112px;margin:4px 0 6px}
-#vs-days li,#vs-days i{background:radial-gradient(circle,#2a2a78 0 4px,#000 4.6px 5.6px,transparent 6px) 0 100%/14px 14px}
-#vs-days li{display:flex;align-items:flex-end;width:14px}
-#vs-days i{width:100%;height:calc(14px*var(--lit));background-image:radial-gradient(circle at 45% 40%,#fff8b0 0 1px,#ffe52e 2px 4px,#000 4.6px 5.6px,transparent 6px)}
-#vs-days li:hover{outline:1px solid #cfe6ff}
-#vs-read{min-height:20px;white-space:nowrap}
-
-/* country scores */
-#vs-top li{display:flex;align-items:center;gap:8px;padding:2px 0;font-size:13px;color:#fff}
-#vs-top li:not(.wait)::before{
-  counter-increment:rank;content:counter(rank);flex:none;width:18px;height:18px;border:1px solid #000;border-radius:50%;
-  background:#ffe52e;color:#000;font:bold 10px/16px Tahoma,Verdana,sans-serif;text-align:center
+.vs-title i:last-child{background:linear-gradient(135deg,#f0a08a,#c8330f)}
+.vs-body{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:10px;padding:10px}
+.vs-box{background:#fff;border:1px solid #7f9db9}
+.vs-box>h4{
+  display:flex;justify-content:space-between;gap:8px;padding:4px 8px;font:bold 11px/1.4 Verdana,sans-serif;color:#0b2a73;
+  background:linear-gradient(#fff,#c6d8f7);border-bottom:1px solid #7f9db9
 }
-#vs-top{counter-reset:rank;margin-top:4px}
-#vs-top .name{flex:1}
-.drain{display:block;width:100%;margin-top:auto}
+.vs-box>h4 span{font-weight:normal}
+.wide{grid-column:1/-1}
+
+/* odometer and "you" */
+.vs-odo-box,.vs-you-box{text-align:center}
+.vs-odo-box{display:flex;flex-direction:column}
+.vs-odo-box>div{flex:1;display:grid;place-items:center;padding:12px 6px}
+#vs-odo{font:48px/1 "Cadet Bitmap",Tahoma,sans-serif;letter-spacing:3px;color:#5a5ad0;-webkit-font-smoothing:none}
+#vs-you{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;min-height:82px;padding:8px;font-size:13px}
 
 /* 24x18 tiles, 16 per row */
 .flag{
-  --z:1;display:inline-block;flex:none;width:calc(24px*var(--z));height:calc(18px*var(--z));
+  --z:1;display:inline-block;flex:none;width:calc(24px*var(--z));height:calc(18px*var(--z));vertical-align:middle;
   background:url(flags.png) calc(-24px*var(--z)*var(--col,0)) calc(-18px*var(--z)*var(--row,0))/calc(384px*var(--z)) auto;
-  image-rendering:pixelated;outline:1px solid #000
+  image-rendering:pixelated;outline:1px solid rgba(0,0,0,.45)
 }
-.flag.big{--z:2;outline-width:2px}
-.flag.unknown{background:#555;color:#fff;font:bold calc(12px*var(--z))/calc(18px*var(--z)) Tahoma,sans-serif;text-align:center}
+.flag.big{--z:2}
+.flag.unknown{background:#808080;color:#fff;font:bold calc(12px*var(--z))/calc(18px*var(--z)) Verdana,sans-serif;text-align:center}
 
-/* score frame: black wells cut into one grey bevelled plate */
-.vs-score{display:flex;flex-direction:column;gap:6px;padding:7px;background:#8c8c84;border:2px solid;border-color:#c8c8c0 #55554f #55554f #c8c8c0}
-.cell{background:#000;border:2px solid;border-color:#4a4a44 #c8c8c0 #c8c8c0 #4a4a44}
-.art-cell{position:relative}
-.art-cell svg{display:block;width:100%}
-.vs .logo{position:absolute;left:10px;top:8px;font-size:32px;line-height:32px;letter-spacing:2px;color:#a98be8;text-shadow:2px 2px #3a2a78}
-.logo small{display:block;font-size:16px;line-height:18px;color:#6a6af0;letter-spacing:1px;text-shadow:none}
-.ballno{position:absolute;right:6px;bottom:6px;display:flex;align-items:center;gap:6px}
-.ballno b{font:bold 13px/1 Tahoma,sans-serif;color:#c8323a}
-.ballno .bit{min-width:28px;padding:2px 4px;border:1px solid #5a1216;background:#08081c;text-align:center}
-.row{display:flex;gap:4px}
-.row .cell{padding:8px;font-size:32px;line-height:32px;letter-spacing:2px}
-.score{position:relative;flex:1;text-align:right}
-.msg{min-height:66px;padding:10px;overflow-wrap:anywhere}
-.vs .tally{flex:1;padding:10px}
-.tally div{display:flex;justify-content:space-between;gap:8px;margin-bottom:6px}
+/* counters */
+.vs-kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.vs-kpis li{padding:6px 8px;background:linear-gradient(#fff,#dfe8f8);border:1px solid #7f9db9;font-size:11px}
+.vs-kpis b{display:block;font:bold 22px/1.2 "Trebuchet MS",Verdana,sans-serif;color:#0b2a73}
 
-.flags{grid-column:1/-1;padding:8px 10px;outline:4px solid #8c8c84;margin:4px}
-#vs-wall{display:grid;grid-template-columns:repeat(auto-fill,minmax(76px,1fr));gap:8px 6px;margin:8px 0}
-#vs-wall li{position:relative;display:flex;align-items:center;gap:7px}
-#vs-wall .flag{outline-color:#6a6a80}
-#vs-wall li:hover{background:#1c1c50}
-#vs-wall .wait{grid-column:1/-1}
-#vs-asof{color:#a8a8b8}
+/* top countries */
+.vs table{width:100%;border-collapse:collapse;font-size:12px}
+.vs th{padding:4px 6px;text-align:left;font-size:11px;background:#ece9d8;border:1px solid;border-color:#fff #aca899 #aca899 #fff}
+.vs td{padding:4px 6px;border-bottom:1px solid #dde5f2}
+.vs tbody tr:nth-child(even){background:#eef3fb}
+.vs tbody tr:hover{background:#ffffcc}
+.vs .n{text-align:right;width:1%;white-space:nowrap}
+.vs .who{position:relative;padding-left:37px;height:27px}
+.vs .who .flag{position:absolute;left:6px;top:4px}
+.vs .share{width:34%;white-space:nowrap}
+.vs .bar{display:inline-block;height:11px;margin-right:5px;vertical-align:-1px;min-width:2px;background:linear-gradient(#6f9df0,#1c4fc0)}
+
+/* hits per day */
+.vs-chart-box{display:flex;flex-direction:column}
+.vs-chart{flex:1;display:flex;flex-direction:column;padding:22px 10px 8px}
+#vs-days{display:flex;align-items:stretch;flex:1;min-height:150px;border-bottom:1px solid #444;
+  background:repeating-linear-gradient(#e3e8f0 0 1px,transparent 1px 25%)}
+#vs-days li{position:relative;flex:1;padding:0 1px;display:flex;align-items:flex-end}
+#vs-days li:hover{background:#ffffcc}
+#vs-days .col{position:relative;width:100%;background:linear-gradient(90deg,#6f9df0,#1c4fc0)}
+#vs-days .col b{position:absolute;bottom:100%;left:50%;transform:translateX(-50%);font-size:11px}
+.vs-axis{display:flex;justify-content:space-between;margin-top:4px;font-size:11px}
+.vs .wait{padding:16px 8px;color:#444;text-align:center}
+
+/* flag collection */
+#vs-wall{display:grid;grid-template-columns:repeat(auto-fill,minmax(88px,1fr));gap:1px;padding:6px}
+#vs-wall li{position:relative;display:flex;align-items:center;gap:5px;padding:4px;font-size:11px}
+#vs-wall li:hover{background:#ffffcc}
+#vs-wall .wait{grid-column:1/-1;justify-content:center}
+
+.vs-status{display:flex;flex-wrap:wrap;gap:2px;padding:2px;border-top:1px solid #aca899;font-size:11px}
+.vs-status span{padding:2px 8px;border:1px solid;border-color:#aca899 #fff #fff #aca899}
+.vs-status span:last-child{flex:1}
+.led{display:inline-block;width:9px;height:9px;margin-right:5px;border-radius:50%;background:#a00;border:1px solid #400}
+.led.on{background:#2d2;border-color:#060}
 
 .vs+.small{margin-right:-130px}
 
 @media (max-width:600px){
   .vs{margin:0}
   .vs+.small{margin-right:0}
-  .vs-client{grid-template-columns:minmax(0,1fr);padding:6px}
-  .vs-score{order:-1}
-  .art-cell svg{height:170px}
-  .vs-top{flex-direction:column}
+  .vs-body{grid-template-columns:minmax(0,1fr);padding:6px;gap:8px}
+  .vs-kpis{grid-template-columns:1fr 1fr;gap:6px}
 }
-@media (prefers-reduced-motion:reduce){.chase.lit{animation:none}}
